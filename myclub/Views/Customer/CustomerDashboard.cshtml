@@ -1,0 +1,131 @@
+﻿@model List<tbl_Buy>
+@{
+    ViewData["Title"] = "داشبورد";
+    Layout = "_CustomerLayout";
+}
+@inject PersianCalendar pe
+
+<div class="row">
+    <div class="col-12">
+        <div class="info-box7 bg-lime order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">اعتبار فعلی</h4>
+                <h2 class="text-right"><i class="material-icons pull-left">attach_money</i><span>@ViewBag.price</span></h2>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="col-lg-6">
+        <a asp-action="Editinfo" asp-controller="Customer">
+            <div class="info-box7 l-bg-red order-info-box7">
+                <div class="info-box7-block">
+                    <h4 class="m-b-20">ویرایش و مشاهده اطلاعات کاربری</h4>
+                    <h2 class="text-right"><i class="material-icons pull-left">person_outline</i></h2>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-lg-6">
+        <a asp-action="ShowBuy" asp-controller="Customer">
+            <div class="info-box7 l-bg-purple-dark order-info-box7">
+                <div class="info-box7-block">
+                    <h4 class="m-b-20">مشاهده خرید های انجام شده</h4>
+                    <h2 class="text-right"><i class="material-icons pull-left">shopping_basket</i></h2>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-12">
+        <a asp-action="BuyOnline" asp-controller="Customer">
+            <div class="info-box7 l-bg-green order-info-box7">
+                <div class="info-box7-block">
+                    <h4 class="m-b-20">خرید آنلاین محصولات فروشگاه</h4>
+                    <h2 class="text-right"><i class="material-icons pull-left">shopping_basket</i></h2>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+@if (Model.Count() > 0)
+{
+    <br />
+    <h2>آخرین خرید های انجام شده</h2>
+    <br />
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>تاریخ</th>
+                    <th>مبلغ خرید</th>
+                    <th>ذخیره در کارت</th>
+                    <th>مبلغ پرداختی</th>
+                    <th>استفاده اعتبار</th>
+                    <th></th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var Item in Model)
+                {
+                    <tr>
+
+                        <td>@pe.GetYear(DateTime.Parse(Item.Date))/@pe.GetMonth(DateTime.Parse(Item.Date))/@pe.GetDayOfMonth(DateTime.Parse(Item.Date))</td>
+                        <td>@Item.Cash.ToString("n0")</td>
+                        <td>
+                            @if (Item.UseCredit)
+                            {
+                                <p>0</p>
+                            }
+                            else
+                            {
+                                @((Item.Cash - Item.ReceivedCash).ToString("n0"))
+                            }
+                        </td>
+                        <td>
+                            @if (Item.UseCredit)
+                            {
+                                @Item.ReceivedCash.ToString("n0")
+                            }
+                            else
+                            {
+                                @Item.Cash.ToString("n0")
+                            }
+                        </td>
+
+                        @if (Item.UseCredit)
+                        {
+                            <td>بله</td>
+
+                        }
+                        else
+                        {
+                            <td>خیر</td>
+
+                        }
+                        <td class="center">
+                            @if (Item.tbl_ProductToBuy.Count > 0)
+                            {
+                                <a class="btn btn-outline-info" asp-controller="Customer" asp-action="DetailBuy" asp-route-Id="@Item.CashID">مشاهده محصولات</a>
+                            }
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+}

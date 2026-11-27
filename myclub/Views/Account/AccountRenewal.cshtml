@@ -1,0 +1,279 @@
+﻿@model AccountParameters
+@{
+    ViewData["Title"] = "شارژ مجدد حساب";
+    Layout = "_AccountRenewal";
+}
+@section Style
+{ 
+    <style>
+        .slidecontainer {
+            width: 100%;
+        }
+
+        .slider {
+            -webkit-appearance: none !important;
+            width: 100% !important;
+            height: 10px !important;
+            background: #98cdf2 !important;
+            outline: none !important;
+            opacity: 0.7 !important;
+            -webkit-transition: .2s !important;
+            transition: opacity .2s !important;
+            border-radius: 50px !important;
+        }
+
+            .slider:hover {
+                opacity: 1 !important;
+            }
+
+            .slider::-webkit-slider-thumb {
+                -webkit-appearance: none !important;
+                appearance: none !important;
+                width: 15px !important;
+                height: 15px !important;
+                background: #005b9f !important;
+                cursor: pointer !important;
+                transform: rotate(45deg) !important;
+                transition: 0.4s !important;
+            }
+
+            .slider::-moz-range-thumb {
+                width: 15px !important;
+                height: 15px !important;
+                background: #005b9f !important;
+                cursor: pointer !important;
+                transform: rotate(45deg) !important;
+                transition: 0.4s !important;
+            }
+
+            .slider:hover::-webkit-slider-thumb {
+                width: 20px !important;
+                height: 20px !important;
+                transform: rotate(90deg) !important;
+                border-radius: 50% !important;
+            }
+
+            .slider:hover::-moz-range-thumb {
+                width: 20px !important;
+                height: 20px !important;
+                transform: rotate(90deg) !important;
+                border-radius: 50% !important;
+            }
+        .validation-summary-errors ul{
+            float:right;
+        }
+    </style>
+}
+<div class="row w-100 p-2">
+    <div class="col-3">
+        <div class="card">
+            <div class="header bg-orange">
+                <h2 class="pull-left">
+                    کد تخفیف
+
+                </h2>
+
+            </div>
+            <div class="body border">
+                <div>
+                    <input type="text" class="form-control" id="DiscountCode" placeholder="کد تخفیف را وارد کنید">
+                    <button id="DiscountCodeBtn" class="btn bg-lime">اعمال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-9">
+        <div class="info-box7 l-bg-green order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20 pull-left">مبلغ قابل پرداخت</h4>
+                <br>
+                <br>
+                <br>
+
+                <h2 class="text-left"><i class="material-icons pull-right">monetization_on</i><span class="price">0</span></h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+<form method="post">
+    <div class="row w-100 p-2">
+
+        <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+            
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+            <div class="card">
+                <div class="header bg-cyan">
+                    <h2 class="pull-left">
+                        تعداد صندوقدار:  <span>0</span> نفر
+
+                    </h2>
+                    <small>تعداد صندوقداران باقی مانده : @Model.CashierInventory</small>
+
+                </div>
+                <div class="body border">
+                    <input type="range" asp-for="Cashier" min="0" max="10" value="0" step-price="@Model.tbl_price.CashierPrice" class="slider">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+            <div class="card">
+                <div class="header bg-cyan">
+                    <h2 class="pull-left">
+                        تعداد مشتریان:  <span>0</span> نفر
+
+                    </h2>
+                    <small>تعداد مشتریان باقی مانده : @Model.CustomerInventory</small>
+
+                </div>
+                <div class="body border">
+                    <input type="range" asp-for="Customer" min="0" max="10000" value="0" step-price="@Model.tbl_price.CustomerPrice" class="slider">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+            <div class="card">
+                <div class="header bg-cyan">
+                    @if (ViewBag.expired == "true")
+                    {
+                        <h2 class="pull-left">
+                            تعداد ماه:  <span>@((ViewBag.expired == "true") ? 3 : 0)</span> ماه
+
+                        </h2>
+                        <small>تعداد ماه های باقی مانده : @(Model.DayInventory / 30)</small>
+
+                    }
+                    else
+                    {
+                        <h2 class="pull-left">
+                            فقط سه روز آخر میتوانید ماه خریداری کنید
+
+                        </h2>
+                    }
+
+                </div>
+                <div class="body border">
+                    @if (ViewBag.expired == "true")
+                    {
+                        <input type="range" asp-for="Month" min="3" max="48" step-price="@Model.tbl_price.MonthPrice" value="3" class="slider">
+
+                    }
+                    else
+                    {
+                        <input type="range" asp-for="Month" min="0" max="48" step-price="@Model.tbl_price.MonthPrice" disabled value="0" class="slider">
+
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-12">
+            <input type="hidden" asp-for="DiscountCode" id="DiscountCodeH">
+            <input type="submit" class="btn btn-success pull-left" value="پرداخت" />
+            <a asp-action="LogOut" asp-controller="Account" class="btn btn-danger">خروج از پنل</a>
+            <a asp-action="Dashboard" asp-controller="Home" class="btn btn-warning">داشبورد</a>
+
+        </div>
+        <div asp-validation-summary="All" class="text-danger col-12 pull-left">
+        </div>
+    </div>
+</form>
+
+
+<script>
+
+    var range = document.querySelectorAll("input[type='range']");
+    var SendRequest = false;
+    var DiscountPercent = 0;
+    var expier=@(ViewBag.expired);
+    for (let i = 0; i < range.length; i++) {
+        range[i].addEventListener("change", function (e)
+        {
+            e.target.parentElement.parentElement.querySelector("span").innerHTML = e.target.value;
+            Calculate();
+        });
+    }
+    Calculate();
+    function Calculate()
+    {
+        let price = 0;
+        if (BuyMonth() && expier)
+        {
+            price = parseInt("@Model.tbl_price.PeriodicPayment");
+        }
+        for (let i = 0; i < range.length; i++)
+        {
+            price += range[i].value * range[i].getAttribute("step-price");
+        }
+        if (DiscountPercent!=0)
+        {
+            let sms = document.querySelector("input[name='SMS']");
+            let SMSPrice = sms.value * sms.getAttribute("step-price");
+            price -= SMSPrice;
+            price = price-((price * DiscountPercent) / 100);
+            price += SMSPrice;
+        }
+        let dollarUSLocale = Intl.NumberFormat('en-US');
+
+        document.querySelector(".price").innerHTML = dollarUSLocale.format(price).fixed(0);
+    }
+    document.getElementById("DiscountCodeBtn").addEventListener("click",
+    function () {
+        if (document.getElementById("DiscountCode").value.trim()!="")
+        {
+            if (!SendRequest)
+            {
+                SendRequest = true;
+                $.ajax({
+                    url: "/Home/CheckDiscountCode",
+                    data: { DiscountCode: document.getElementById("DiscountCode").value.trim() },
+                    type: "Post",
+                    datatype: "Json",
+                    success: function (result) {
+                        if (result.indexOf("%") > 0) {
+                            swal({
+                                title: "کد تخفیف اعمال شد",
+                                text: "نکته: پیامک شامل تخفیف نمی باشد",
+                                icon: "success"
+                            });
+                            DiscountPercent = parseInt(result);
+                            document.getElementById("DiscountCodeH").value = document.getElementById("DiscountCode").value.trim();
+                            Calculate();
+                        }
+                        else {
+                            switch (result) {
+                                case "0":
+                                    swal("خطا!", "کد تخفیف اشتباه است", "error");
+                                    break;
+                                case "1":
+                                    swal("خطا!", "کد تخفیف منقضی شده است", "error");
+
+                                    break;
+                                case "2":
+                                    swal("خطا!", "کد تخفیف تمام شده است", "error");
+                                    break;
+
+                            }
+                        }
+                        SendRequest = false;
+                    },
+                    error: function () {
+                        console.log("error");
+                        SendRequest = false;
+
+                    }
+                })
+            }
+
+        }
+
+        });
+    function BuyMonth() {
+        if (document.querySelector("input[name='Month']").value == 0)
+        {
+            return false;
+        }
+        return true;
+    }
+</script>

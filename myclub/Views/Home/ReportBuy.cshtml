@@ -1,0 +1,419 @@
+﻿@model List<tbl_Buy>
+
+@{
+
+    ViewBag.Title = "گزارش خرید";
+
+}
+
+@inject PersianCalendar pe
+
+<div class="card col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <div class="card">
+        <div class="header">
+            <h2>
+                جست وجو بر اساس
+            </h2>
+
+        </div>
+        <form>
+            <div class="row clearfix">
+
+                <div class="col-md-6">
+
+
+                    <b>از تاریخ</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="FromDate" value="@((ViewBag.FromDate=="")?"" : ViewBag.FromDate)" data-jdp />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+
+
+                    <b>تا تاریخ</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="ToDate" value="@ViewBag.ToDate" data-jdp />
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+
+
+                    <b>حداقل مبلغ خرید</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="MinCash" value="@ViewBag.MinCash" min="0" />
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+
+
+                    <b>حداکثر مبلغ خرید</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="MaxCash" value="@ViewBag.MaxCash" min="0" />
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+                <div class="col-md-4">
+
+
+                    <b>شماره فاکتور</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="FactorNumber" value="@ViewBag.FactorNumber" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+
+                    <b>نام مشتری</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="CustomerName" value="@ViewBag.CustomerName" />
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+
+
+                    <b>نام اپراتور</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="CashierName" value="@ViewBag.CashierName" />
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="col-md-2">
+
+
+                    <b>استفاده از اعتبار</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select name="UseCredit" class="form-control">
+
+                                <option value="0">همه</option>
+                                <option value="1">خرید های با استفاده از اعتبار</option>
+                                <option value="2">خرید های نقدی</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+
+
+                    <b>کارت هدیه</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select name="GiftCard" class="form-control">
+
+                                <option value="0">همه</option>
+                                <option value="1">خرید های با کارت هدیه</option>
+                                <option value="2">خرید های مشتریان</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-2">
+
+
+                    <b>وضعیت خرید</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select name="Status" class="form-control">
+
+                                <option value="0">همه</option>
+                                <option value="1">خرید های موجود</option>
+                                <option value="2">خرید های حذف شده</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-2">
+
+
+                    <b>صرف نظر از تخفیف</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select name="DisableDiscount" class="form-control">
+
+                                <option value="0">همه</option>
+                                <option value="1">(خارج شده از تخفیف)  صرف نظر شده</option>
+                                <option value="2">خرید های عادی</option>
+
+
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-2">
+
+
+                    <b>تخفیف محصول</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select name="SaveProductOffToCard" class="form-control">
+
+                                <option value="0">همه</option>
+                                <option value="1">ذخیره شده در کارت</option>
+                                <option value="2">عادی</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-2">
+
+
+                    <b>نوع خرید</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select name="BuyType" class="form-control">
+
+                                <option value="0">همه</option>
+                                <option value="1">خرید های آنلاین</option>
+                                <option value="2">ثبت شده توسط اپراتور</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-12 mb-5">
+
+
+                    <input type="submit" name="search" value="پیدا کردن" class="btn btn-info">
+                    <input type="submit" name="Export" value="خروجی excel" class="btn btn-success">
+                    <a class="btn btn-default waves-effect pull-right" asp-controller="Home" asp-action="ReportBuy">بازنشانی</a>
+                </div>
+
+
+
+            </div>
+            <input name="Page" value="0" type="hidden"/>
+        </form>
+
+    </div>
+</div>
+
+
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>نام مشتری</th>
+                <th>نام اپراتور</th>
+                <th>مبلغ خرید</th>
+                <th>ذخیره در کارت</th>
+                <th>مبلغ دریافتی</th>
+                <th>شماره فاکتور</th>
+                <th>تاریخ</th>
+                <th>استفاده اعتبار</th>
+                <th>کارت هدیه</th>
+                <th>خرید آنلاین</th>
+                <th></th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Item in Model)
+            {
+                <tr>
+                    <th>@Item.tbl_Customer.Name @Item.tbl_Customer.Family</th>
+                    @if (Item.CashierId != null)
+                    {
+                        <td>@Item.tbl_Cashier.Name</td>
+                    }
+                    else
+                    {
+                        <td>ادمین</td>
+                    }
+                    <td>@Item.Cash.ToString("n0")</td>
+                    <td>
+                        @if (Item.UseCredit)
+                        {
+                            <p>0</p>
+                        }
+                        else
+                        {
+                            @((Item.Cash - Item.ReceivedCash).ToString("n0"))
+                        }
+                    </td>
+                    <td>
+                        @if (Item.UseCredit)
+                        {
+                            @Item.ReceivedCash.ToString("n0")
+                        }
+                        else
+                        {
+                            @Item.Cash.ToString("n0")
+                        }
+                    </td>
+                    <td>@Item.FactorNumber</td>
+                    <td>@pe.GetHour(Convert.ToDateTime(Item.time)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.time)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.time)).ToString("00") @pe.GetYear(DateTime.Parse(Item.Date))/@pe.GetMonth(DateTime.Parse(Item.Date))/@pe.GetDayOfMonth(DateTime.Parse(Item.Date))</td>
+                    @if (Item.UseCredit)
+                    {
+                        <td>بله</td>
+
+                    }
+                    else
+                    {
+                        <td>خیر</td>
+
+                    }
+                    @if (Item.tbl_Customer.GiftCart)
+                    {
+                        <td>بله</td>
+
+                    }
+                    else
+                    {
+                        <td>خیر</td>
+
+                    }
+                    <td>@((Item.BuybyCustomer)?"بله":"خیر")</td>
+                    <td>
+                        <a class="btn btn-outline-info" asp-controller="Home" asp-action="invoice" asp-route-Id="@Item.CashID">فاکتور</a>
+                        @if (Item.IsActive)
+                        {
+                            <button id="@Item.CashID" class="btn btn-danger btndelete">حذف</button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-default" disabled>حذف شده</button>
+
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
+
+</div>
+@if (ViewBag.PageCount > 1)
+{
+    <ul class="pagination">
+
+        @if (ViewBag.PageNow > 1)
+        {
+            <li class="page-item"><a class="page-link" page="1" href="#">«</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)-1)" href="#">❮</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)-1)" href="#">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+        }
+
+        <li class="page-item active"><button class="page-link" page="@ViewBag.PageNow">@ViewBag.PageNow</button></li>
+
+        @if (ViewBag.PageNow < ViewBag.PageCount)
+        {
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)+1)" href="#">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)+1)" href="#">❯</a></li>
+            <li class="page-item"><a class="page-link" page="@ViewBag.PageCount" href="#">»</a></li>
+
+
+        }
+
+
+    </ul>
+}
+
+
+@section Scripts{
+    <script>
+        jalaliDatepicker.startWatch();
+    </script>
+    <script>
+        document.querySelector("select[name='UseCredit']").value = "@ViewBag.UseCredit";
+        document.querySelector("select[name='GiftCard']").value = "@ViewBag.GiftCard";
+        document.querySelector("select[name='Status']").value = "@ViewBag.Status";
+        document.querySelector("select[name='SaveProductOffToCard']").value = "@ViewBag.SaveProductOffToCard";
+        document.querySelector("select[name='DisableDiscount']").value = "@ViewBag.DisableDiscount";
+        document.querySelector("select[name='BuyType']").value = "@ViewBag.BuyType";
+
+    </script>
+    <script>
+
+        var btn = document.querySelectorAll(".btndelete");
+        for (var i = 0; i < btn.length; i++) {
+            btn[i].addEventListener("click", function (e) {
+                if (confirm("آیا میخواهید این خرید حذف شود؟")) {
+                    let td = e.target.parentElement;
+                    let ID = e.target.id;
+                    e.target.remove();
+                    console.log(ID);
+                    td.innerHTML += "<button class='btn btn-default' disabled>حذف شده</button>";
+                    $.ajax({
+                        url: "/Home/DeleteBuy",
+                        data: { Id: ID },
+                        type: "Post",
+                        datatype: "Json",
+                        success: function (result) {
+                            if (!result) {
+                                alert("در حذف خرید مشکلی پیش آمد");
+                            }
+
+                        },
+                        error: function () {
+                            console.log("error");
+                        }
+                    })
+
+                }
+            });
+
+
+        }
+
+    </script>
+    <script>
+        var Paging=document.querySelectorAll("a[class='page-link']");
+    for(var i=0;i<Paging.length;i++)
+    {
+        Paging[i].addEventListener("click",function(e){
+            document.querySelector("input[name='Page']").value=e.target.getAttribute("page");
+            document.querySelector("input[name='Page']").parentElement.submit();
+        });
+    }
+    </script>
+
+}
+
+

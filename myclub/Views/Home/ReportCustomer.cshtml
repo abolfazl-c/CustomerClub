@@ -1,0 +1,397 @@
+﻿@model ReportCustomerViewModel
+
+@{
+
+    ViewBag.Title = "گزارش مشتریان";
+
+}
+@inject PersianCalendar pe
+<div class="card col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <div class="card">
+
+        <form>
+            <div class="row clearfix">
+
+                <div class="col-md-4">
+
+
+                    <b>نام یا نام خانوادگی</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="Name" value="@ViewBag.Name" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+
+                    <b>کد کاربری</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="Code" value="@ViewBag.Code" />
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+
+
+                    <b>شماره موبایل</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="Mobile" value="@ViewBag.Mobile" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="demo-switch-title pull-right">فقط روز و ماه رو پیدا کن</div>
+                    <div class="switch">
+                        <label class="pull-right">
+                            <input type="checkbox" name="DayAndMonth" @((ViewBag.DayAndMonth) ? "checked" : "")>
+                            <span class="lever switch-col-light-blue"></span>
+                        </label>
+                    </div>
+
+                    <b>تاریخ تولد</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="Birth" value="@((ViewBag.Birth=="")?"" : ViewBag.Birth)" data-jdp />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+
+                    <b>حداقل تعداد خرید</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" type="number" name="MinCountBuy" value="@ViewBag.MinCountBuy" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+
+                    <b>استان</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="State" value="@ViewBag.State" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+
+                    <b>شهر</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="City" value="@ViewBag.City" />
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+
+
+                    <b>گروه مشتری</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select name="CustomerGroup" class="form-control">
+
+                                <option>همه</option>
+                                <option>مشتریان بدون گروه</option>
+                                @foreach (var Item in Model.CustomerGroupName)
+                                {
+                                    <option>@Item</option>
+                                }
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-12 mb-4">
+                    <h3>
+                        تاریخ عضویت
+                    </h3>
+
+                </div>
+                <div class="col-md-6">
+
+
+                    <b>از تاریخ</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="FromDate" value="@((ViewBag.FromDate=="")?"" : ViewBag.FromDate)" data-jdp />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+
+
+                    <b>تا تاریخ</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="ToDate" value="@((ViewBag.ToDate=="")?"" : ViewBag.ToDate)" data-jdp />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-4">
+                    <h3>
+                        گزارش عدم خرید
+                    </h3>
+
+                </div>
+                <div class="col-6">
+
+
+                    <b>از تاریخ</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="InactiveFromDate" value="@((ViewBag.FromDate=="")?"" : ViewBag.InactiveFromDate)" data-jdp />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6">
+
+
+                    <b>تا تاریخ</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="InactiveToDate" value="@((ViewBag.ToDate=="")?"" : ViewBag.InactiveToDate)" data-jdp />
+
+                        </div>
+                    </div>
+                </div>
+                @if ((ViewBag.CustomField as ICollection<tbl_CustomField>).Count() > 0)
+                {
+                    <div class="col-12 mb-4">
+                        <h3>
+                            فیلد های سفارشی
+                        </h3>
+
+                    </div>
+
+                    for (int i = 0; i < (ViewBag.CustomField as ICollection<tbl_CustomField>).Count(); i++)
+                    {
+                        <div class="col-md-4">
+
+
+                            <b>@ViewBag.CustomField[i].FieldName</b>
+                            <div class="input-group">
+                                <div class="form-line">
+                                    @if (ViewBag.CustomFieldValuestf)
+                                    {
+                                        @if (ViewBag.CustomFieldValues[i] != null)
+                                        {
+                                            <input class="form-control" name="CustomValues" value="@ViewBag.CustomFieldValues[i]" />
+
+                                        }
+                                        else
+                                        {
+                                            <input class="form-control" name="CustomValues" value="" />
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <input class="form-control" name="CustomValues" value="" />
+
+                                    }
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+
+                }
+                
+            <div class="col-12 mb-5">
+
+
+                <input type="submit" name="search" value="پیدا کردن" class="btn btn-info">
+                <input type="submit" name="Export" value="خروجی excel" class="btn btn-success">
+                <a class="btn btn-default waves-effect pull-right" asp-controller="Home" asp-action="ReportCustomer">بازنشانی</a>
+                <input type="submit" name="SendSMSToAll" class="btn btn-success d-none">
+
+            </div>
+
+
+
+            </div>
+            <input name="Page" value="0" type="hidden"/>
+        </form>
+
+    </div>
+</div>
+<form method="get" asp-action="SendSMSToCustomer">
+
+
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input type="checkbox" id="SelectAll" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            </span>
+                        </label>
+                    </th>
+                    <th>نام</th>
+                    <th>نام خانوادگی</th>
+                    <th>کد کاربری</th>
+                    <th>تاریخ ثبت</th>
+                    <th>تاریخ تولد</th>
+                    <th>موبایل</th>
+                    <th>
+                        
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var Item in Model.Customers)
+                {
+                    <tr>
+                        <td>
+                            <label class="checkbox">
+                                <span class="ChkBoxClass">
+                                    <input type="checkbox" value="@Item.CustomerID" name="Users" class="form-control" />
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                </span>
+                            </label>
+                        </td>
+                        <td>@Item.Name</td>
+                        <td>@Item.Family</td>
+                        <td>@Item.Code</td>
+                        <td>@pe.GetHour(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.Date)).ToString("00") @pe.GetYear(Convert.ToDateTime(Item.Date))/@pe.GetMonth(Convert.ToDateTime(Item.Date))/@pe.GetDayOfMonth(Convert.ToDateTime(Item.Date))</td>
+                        <td>@Item.Birth</td>
+                        <td>@Item.Mobile</td>
+                        <td>
+                            <a class="btn btn-primary" asp-action="EditCustomer" asp-controller="Home" asp-route-Id="@Item.CustomerID">ویرایش</a>
+                            <a class="btn btn-danger btndelete" id="@Item.CustomerID">حذف</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <input type="submit" class="btn btn-warning" value="ارسال پیامک" />
+    <input type="button" class="btn bg-yellow waves-effect" id="SendSMSToAllBtn" value="ارسال پیامک به همه" />
+    <input type="submit" name="SendNotification" class="btn btn-success" value="ارسال اعلان" />
+    <br />
+    <br />
+</form>
+@if (ViewBag.PageCount > 1)
+{
+    <ul class="pagination">
+
+        @if (ViewBag.PageNow > 1)
+        {
+            <li class="page-item"><a class="page-link" page="1" href="#">«</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)-1)" href="#">❮</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)-1)" href="#">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+        }
+
+        <li class="page-item active"><button class="page-link" page="@ViewBag.PageNow">@ViewBag.PageNow</button></li>
+
+        @if (ViewBag.PageNow < ViewBag.PageCount)
+        {
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)+1)" href="#">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)+1)" href="#">❯</a></li>
+            <li class="page-item"><a class="page-link" page="@ViewBag.PageCount" href="#">»</a></li>
+
+
+        }
+
+
+    </ul>
+}
+
+
+
+
+
+@section Scripts{
+    <script>
+        jalaliDatepicker.startWatch();
+    </script>
+    <script>
+        document.querySelector("select").value = "@ViewBag.CustomerGroup";
+    </script>
+    <script>
+
+        var btn = document.querySelectorAll(".btndelete");
+        for (var i = 0; i < btn.length; i++) {
+            btn[i].addEventListener("click", function (e) {
+                if (confirm("آیا میخواهید این مشتری حذف شود؟")) {
+                    e.target.parentElement.parentElement.remove();
+                    $.ajax({
+                        url: "/Home/DeleteCustomerAjax",
+                        data: { Id: e.target.id },
+                        type: "Post",
+                        datatype: "Json",
+                        success: function (result) {
+                            if (!result) {
+                                alert("در حذف خرید مشکلی پیش آمد");
+                            }
+
+                        },
+                        error: function () {
+                            console.log("error");
+                        }
+                    })
+
+                }
+            });
+
+
+        }
+
+    </script>
+<script>
+    var SendSMSToAllBtn = document.getElementById("SendSMSToAllBtn");
+    SendSMSToAllBtn.addEventListener("click", function ()
+    {
+        document.querySelector("input[name='SendSMSToAll']").click();
+    });
+</script>
+<script>
+    var SelectAllCheckbox = document.getElementById("SelectAll");
+
+    SelectAllCheckbox.addEventListener("click", function ()
+    {
+        var AllCheckBoxes = document.querySelectorAll("input[type='checkbox']");
+        for (var i = 0; i < AllCheckBoxes.length;i++)
+        {
+            AllCheckBoxes[i].click();
+        }
+
+    });
+</script>
+<script>
+    var Paging=document.querySelectorAll("a[class='page-link']");
+    for(var i=0;i<Paging.length;i++)
+    {
+        Paging[i].addEventListener("click",function(e){
+            document.querySelector("input[name='Page']").value=e.target.getAttribute("page");
+            document.querySelector("input[name='Page']").parentElement.submit();
+        });
+    }
+</script>
+}
+
+

@@ -1,0 +1,87 @@
+﻿@model List<tbl_SentSMS>
+@{
+    ViewData["Title"] = "پیامک های ارسال شده به افراد";
+    string random = "";
+}
+@functions {
+
+    string CreateRandom(string chars, int length)
+    {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < length; i++)
+        {
+            Random random = new Random(Guid.NewGuid().GetHashCode());
+            char randomChar = chars[random.Next(0, chars.Length)];
+            sb.Append(randomChar);
+        }
+        return sb.ToString();
+    }
+}
+@inject PersianCalendar pe
+<br />
+
+<h2>پیامک های ارسال شده به افراد</h2>
+<br />
+<br />
+<div class="row">
+
+
+    @foreach (var Item in Model)
+    {
+        <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+            <div class="card">
+                <div class="header bg-cyan">
+                    <h2>
+                        @pe.GetHour(Item.DateSend):@pe.GetMinute(Item.DateSend):@pe.GetSecond(Item.DateSend) @pe.GetYear(Item.DateSend)/@pe.GetMonth(Item.DateSend)/@pe.GetDayOfMonth(Item.DateSend)
+
+                    </h2>
+
+                </div>
+                <div class="body border">
+                    متن ارسالی : @Item.SMSText
+                    <br />
+                    <br />
+                    @{
+                        random = CreateRandom("abcdefghigklmnoprstuxwyz", 10);
+                    }
+                    <button type="button" class="btn btn-primary mb-3" data-toggle="collapse" data-target="#@random">مشاهده شماره ها</button>
+
+                    <div id="@random" class="collapse">
+
+                        @foreach (var SentSMSToCustomer in Item.tbl_SentSMSToCustomer)
+                        {
+
+                            <span class="label bg-blue-grey m-b-10">@SentSMSToCustomer.tbl_Customer.Mobile</span>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+    @if (ViewBag.PageCount > 1)
+    {
+        <ul class="pagination">
+
+            @if (ViewBag.PageNow > 1)
+            {
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSCustomerSent" asp-route-Page="1">«</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSCustomerSent" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSCustomerSent" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+            }
+
+            <li class="page-item active"><a class="page-link" asp-controller="Home" asp-action="ShowSMSCustomerSent" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</a></li>
+
+            @if (ViewBag.PageNow < ViewBag.PageCount)
+            {
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSCustomerSent" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSCustomerSent" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSCustomerSent" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+            }
+
+
+        </ul>
+    }
+</div>

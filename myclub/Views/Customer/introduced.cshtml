@@ -1,0 +1,54 @@
+﻿@model introducedViewModel
+@{
+    ViewData["Title"] = "معرف ها";
+    Layout = "_CustomerLayout";
+}
+
+@if (Model.Customer != null)
+{
+    <h2 class="mt-5">معرف شما</h2>
+    <br />
+    <table class="table table-condensed">
+        <thead>
+            <tr>
+                <th>نام</th>
+                <th>نام خانوادگی</th>
+                <th>شماره تلفن</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr class="l-bg-green">
+
+                <td>@Model.Customer.Name</td>
+                <td>@Model.Customer.Family</td>
+                <td>@Model.Customer.Mobile</td>
+            </tr>
+
+        </tbody>
+    </table>
+}
+<br />
+<h2 class="mt-5">کسانی که شما آنها را معرفی کردید</h2>
+<br />
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>نام</th>
+            <th>نام خانوادگی</th>
+            <th>شماره تلفن</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Item in Model.Customers)
+        {
+
+            <tr>
+                <td>@Item.Name</td>
+                <td>@Item.Family</td>
+                <td>@Item.Mobile</td>
+            </tr>
+
+        }
+    </tbody>
+</table>

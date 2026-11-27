@@ -1,0 +1,299 @@
+﻿@model BuyOnlineViewModel
+@{
+    ViewData["Title"] = "محصولات فروشگاه";
+    Layout = "_CustomerLayout";
+
+}
+
+@if (Model.Products.Count() == 0)
+{
+    <h1>محصولی یافت نشد</h1>
+}
+else
+{
+
+    <section style="background-color: #eee;">
+        <div class="row py-5">
+
+            @foreach (var Item in Model.Products)
+            {
+                <div class="mb-3 col-lg-3 col-md-4 col-sm-6 col-xs-12">
+                    <div>
+                        <div class="card shadow-0 border rounded-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="bg-image hover-zoom ripple rounded ripple-surface">
+                                            @if (Item.ImageName != null && Item.ImageName != "")
+                                            {
+                                                <img src="~/Images/ProductImage/@(Item.ImageName).jpg"
+                                                     class="w-100" />
+                                            }
+                                            else
+                                            {
+                                                <img src="~/Images/ProductImage/No-Image.jpg"
+                                                     class="w-100" />
+                                            }
+                                            <a href="#">
+                                                <div class="hover-overlay">
+                                                    <div class="mask" style="background-color: rgba(253, 253, 253, 0.15);"></div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-2">
+                                        <h5 class="mb-2">@Item.Name</h5>
+
+                                      
+                                        <p class="mb-4 mb-md-0 mt-2">
+                                            @Item.Description
+                                        </p>
+                                    </div>
+                                    <div class="col-12 border-sm-start-none border-start">
+                                        <div class="d-flex flex-row align-items-center mb-1">
+
+                                            <h4 class="mb-1 me-1 mt-4"> قیمت : @Item.Price.ToString("n0")</h4>
+
+                                        </div>
+                                        <div class="d-flex flex-column mt-4">
+                                            @if (Model.tbl_CustomerBuyOnline.FirstOrDefault(f => f.Product_FK == Item.ProductID && f.Buy == true) == null)
+                                            {
+                                                @if (Item.BuyOnline)
+                                                {
+                                                    <button class="btn btn-primary btn-sm mt-2 Buy-btn" ProductID="@Item.ProductID" price="@Item.Price" type="button" Buy @((Item.BuyOnlineCount <= 0) ? "disabled" : "")>@((Item.BuyOnlineCount <= 0) ? "تمام شده" : "خرید")</button>
+                                                }
+
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-warning btn-sm mt-2 Buy-btn" ProductID="@Item.ProductID" price="@Item.Price" type="button" Bought Buy>لغو خرید</button>
+                                            }
+                                            @if (Model.tbl_CustomerBuyOnline.FirstOrDefault(f => f.Product_FK == Item.ProductID && f.Buy == false) == null)
+                                            {
+                                                @if (Item.Reserve)
+                                                {
+                                                    <button class="btn btn-outline-primary btn-sm mt-2 Buy-btn" ProductID="@Item.ProductID" price="@Item.Price" type="button" Reserve @((Item.ReserveCount <= 0) ? "disabled" : "")>@((Item.ReserveCount <= 0) ? "تمام شده" : "رزرو")</button>
+                                                }
+
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-outline-warning btn-sm mt-2 Buy-btn" ProductID="@Item.ProductID" price="@Item.Price" type="button" Bought Reserve>لغو رزرو</button>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </section>
+
+    @if (ViewBag.PageCount > 1)
+    {
+        <ul class="pagination">
+
+            @if (ViewBag.PageNow > 1)
+            {
+                <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="BuyOnline" asp-route-Page="1">«</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="BuyOnline" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="BuyOnline" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+            }
+
+            <li class="page-item active"><a class="page-link" asp-controller="Customer" asp-action="BuyOnline" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</a></li>
+
+            @if (ViewBag.PageNow < ViewBag.PageCount)
+            {
+                <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="BuyOnline" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="BuyOnline" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="BuyOnline" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+            }
+
+
+        </ul>
+    }
+
+}
+@section Scripts
+{
+    <script>
+        var CustomerCreadit =@(Model.CustomerCreadit);
+        var MaxBuyDay =@(Model.MaxBuyDay);
+        var BuyBtn = document.querySelectorAll(".Buy-btn");
+        for (var i = 0; i < BuyBtn.length;i++)
+        {
+            BuyBtn[i].addEventListener("click", function (e)
+            {
+                let Buy = false;
+                if (e.target.getAttribute("Buy") != null) {
+                    Buy = true;
+                }
+                if (e.target.getAttribute("disabled") == null)
+                {
+
+                    if (e.target.getAttribute("Bought") == null)
+                    {
+                        if (Buy && parseInt(e.target.getAttribute("price")) > CustomerCreadit)
+                        {
+                            swal("خطا!", "شما اعتبار کافی برای خرید این محصول ندارید", "error");
+                        }
+                        if (Buy && parseInt(e.target.getAttribute("price")) > MaxBuyDay) {
+                            swal("خطا!", "سقف خرید روزانه شما پر شده است", "error");
+                        }
+                        else
+                        {
+                            swal({
+                                title: "آیا مطمئن هستید؟",
+                                text: "آیا از خرید یا رزرو خود اطمینان دارید؟ ",
+                                icon: "info",
+                                buttons: ["خیر", "بله"],
+                            })
+                                .then((willDelete) => {
+                                    if (willDelete) {
+                                        swal("با موفقیت ثبت شد", {
+                                            icon: "success",
+                                        });
+                                        if (Buy)
+                                        {
+                                            MaxBuyDay -= parseInt(e.target.getAttribute("price"));
+                                        }
+                                        
+                                        e.target.setAttribute("Bought", "");
+                                        if (Buy) {
+                                            e.target.classList.remove("btn-primary");
+                                            e.target.classList.add("btn-warning");
+                                            e.target.innerHTML = "لغو خرید";
+
+                                        } else {
+                                            e.target.classList.remove("btn-outline-primary");
+                                            e.target.classList.add("btn-outline-warning");
+                                            e.target.innerHTML = "لغو رزرو";
+                                        }
+
+                                        $.ajax({
+                                            url: "/Customer/BuyProduct",
+                                            data: { ID: parseInt(e.target.getAttribute("ProductID")), Buy:Buy },
+                                            type: "Post",
+                                            datatype: "Json",
+                                            success: function (result) {
+                                                switch (result) {
+                                                    case 0:
+                                                        swal("خطا!", "محصول پیدا نشد ممکن است حذف شده باشد", "error");
+                                                        e.target.classList.add("btn-primary");
+                                                        e.target.classList.remove("btn-warning");
+                                                        e.target.innerHTML = "خرید";
+                                                        e.target.removeAttribute("Bought");
+                                                        break;
+                                                    case 1:
+                                                        swal("خطا!", "این محصول به اتمام رسیده است", "error");
+                                                        if (Buy)
+                                                        {
+                                                            e.target.classList.add("btn-primary");
+                                                            e.target.classList.remove("btn-warning");
+                                                            e.target.innerHTML = "خرید";
+                                                            e.target.removeAttribute("Bought");
+                                                        }
+                                                        else
+                                                        {
+                                                            e.target.classList.add("btn-warning");
+                                                            e.target.classList.remove("btn-outline-warning");
+                                                            e.target.innerHTML = "رزرو";
+                                                            e.target.removeAttribute("Bought");
+                                                        }
+                                                        
+                                                        break;
+                                                    case 2:
+                                                        swal("خطا!", "شما اعتبار کافی برای خرید این محصول ندارید", "error");
+                                                        e.target.classList.add("btn-primary");
+                                                        e.target.classList.remove("btn-warning");
+                                                        e.target.innerHTML = "خرید";
+                                                        e.target.removeAttribute("Bought");
+                                                        break;
+                                                    case 3:
+                                                        swal("خطا!", "سقف خرید روزانه شما پر شده است", "error");
+                                                            e.target.classList.add("btn-primary");
+                                                            e.target.classList.remove("btn-warning");
+                                                            e.target.innerHTML = "خرید";
+                                                            e.target.removeAttribute("Bought");
+                                                        
+                                                        break;
+                                                }
+
+                                            },
+                                            error: function () {
+                                                console.log("error");
+                                            }
+                                        })
+
+                                    }
+                                });
+
+                        }
+
+
+                    }
+                    else
+                    {
+                        swal({
+                            title: "آیا مطمئن هستید؟",
+                            text: "آیا از لغو خرید یا رزرو خود اطمینان دارید؟ ",
+                            icon: "info",
+                            buttons: ["خیر", "بله"],
+                        })
+                            .then((willDelete) => {
+                                if (willDelete) {
+                                    swal("با موفقیت لغو شد", {
+                                        icon: "success",
+                                    });
+                                    e.target.removeAttribute("Bought");
+                                    if (Buy) {
+                                        e.target.classList.add("btn-primary");
+                                        e.target.classList.remove("btn-warning");
+                                        e.target.innerHTML = "خرید";
+
+                                    } else {
+                                        e.target.classList.add("btn-outline-primary");
+                                        e.target.classList.remove("btn-outline-warning");
+                                        e.target.innerHTML = "رزرو";
+
+                                    }
+                                    if (Buy) {
+                                        MaxBuyDay += parseInt(e.target.getAttribute("price"));
+                                    }
+                                    $.ajax({
+                                        url: "/Customer/BuyProduct",
+                                        data: { ID: parseInt(e.target.getAttribute("ProductID")), Buy: Buy },
+                                        type: "Post",
+                                        datatype: "Json",
+                                        success: function (result) {
+                                            switch (result) {
+                                                case 0:
+                                                    swal("خطا!", "محصول پیدا نشد ممکن است حذف شده باشد", "error");
+                                                    break;
+                                            }
+
+                                        },
+                                        error: function () {
+                                            console.log("error");
+                                        }
+                                    })
+
+                                }
+                            });
+
+                    }
+
+                }
+                else
+                {
+                    swal("خطا!", "این محصول تمام شده است", "error");
+                }
+            });
+        }
+    </script>
+}

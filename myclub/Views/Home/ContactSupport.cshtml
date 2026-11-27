@@ -1,0 +1,48 @@
+﻿@model ContactSupportViewModel
+@{
+    ViewBag.Title = "پیشنهادات و گزارش مشکل";
+}
+<div class="jumbotron bg-blue">
+    <h1 class="display-4">پیشنهاد و گزارش مشکل</h1>
+    <br />
+    <br />
+    <p class="lead">
+        اگر مشکلی در استفاده از نرم افزار دارید یا قصد دارید پیشنهادی برای بهبود کارایی نرم افزار به کارشناسان ما بدهید، می توانید از طریق فرم زیر اقدام کنید.
+    </p>
+    <hr class="my-4">
+    <p>کارشناسان ما آماده هستند تا تمامی مشکلات نرم افزار را در اسرع وقت رفع کنند.</p>
+
+</div>
+<form method="post">
+    <div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="form-group">
+            <label class="form-label" asp-for="Title"></label>
+            <div class="form-line">
+                <input type="text" asp-for="Title" class="form-control">
+            </div>
+            <span class="text-danger" asp-validation-for="Title"></span>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <label asp-for="ContactMethod"></label>
+        <select asp-for="ContactMethod" class="browser-default">
+            @foreach (var Item in Model.ContactMethodList)
+            {
+                <option value="@Item.ID">@Item.Name</option>
+            }
+        </select>
+        <span class="text-danger" asp-validation-for="ContactMethod"></span>
+    </div>
+    <div class="col-md-7 mt-5">
+        <label asp-for="Description"></label>
+        <textarea class="form-control" asp-for="Description" style="min-height:200px;">
+
+        </textarea>
+        <span class="text-danger" asp-validation-for="Description"></span>
+    </div>
+    <div class="col-md-7 mt-5 mb-5">
+        <input type="submit" class="btn btn-success waves-effect" value="ثبت"/>
+    </div>
+</div>
+</form>

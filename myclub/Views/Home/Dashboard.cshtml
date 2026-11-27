@@ -1,0 +1,268 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "داشبورد";
+}
+@inject PersianCalendar pe
+<div class="row">
+    <div class="col-lg-3 col-sm-6">
+        <div class="info-box7 l-bg-green order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">تعداد مشتریان</h4>
+                <h2 class="text-right"><i class="material-icons pull-left">face</i><span>@Model.CustomerCount</span></h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-sm-6">
+        <div class="info-box7 l-bg-red order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">پیامک</h4>
+                <p>برای ارسال پیامک اقدام به افزودن پنل اختصاصی پیامک کنید</p>
+                <span>(@Model.SMSLimit) </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-sm-6">
+        <div class="info-box7 l-bg-purple-dark order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">تاریخ اعتبار حساب</h4>
+                <h2 class="text-right"><i class="material-icons pull-left">date_range</i><span>@Model.Date</span></h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-sm-6">
+        <div class="info-box7 l-bg-red order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">اپراتور باقی مانده</h4>
+                <h2 class="text-right"><i class="material-icons pull-left">person_outline</i><span>@Model.RemainingCashier</span></h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-sm-6">
+        <div class="info-box7 l-bg-purple order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">تعداد اپراتور</h4>
+                <h2 class="text-right"><i class="material-icons pull-left">supervisor_account</i><span>@Model.UseCasherCount</span></h2>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-sm-6">
+        <div class="info-box7 l-bg-purple order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">تعداد خرید تا این لحظه</h4>
+                <h2 class="text-right"><i class="material-icons pull-left">monetization_on</i><span>@Model.BuyCount.ToString("n0")</span></h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-sm-6">
+        <div class="info-box7 l-bg-green order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">بیشترین مبلغ خرید انجام شده</h4>
+                <h2 class="text-right"><i class="material-icons pull-left">show_chart</i><span>@Model.maxBuy.ToString("n0")</span></h2>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="info-box7 l-bg-orange order-info-box7">
+            <div class="info-box7-block">
+                <h4 class="m-b-20">مجموع اعتبار کاربران</h4>
+                <h2 class="text-right"><i class="material-icons pull-left">attach_money</i><span>@Model.CustomerPriceSum.ToString("n0")</span></h2>
+            </div>
+        </div>
+    </div>
+
+   
+        <div class="col-md-12 col-lg-6 col-sm-12 col-xs-12">
+
+            <h2>مشتریان ثبت شده</h2>
+            <br />
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>نام</th>
+                            <th>تاریخ ثبت</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if(Model.Customers?.Count()==0)
+                        {
+                            <tr>
+                                <td>شما مشتری ثبت شده ای ندارید</td>
+                            </tr>
+                        }else
+                        {
+                        @foreach (var Item in Model.Customers)
+                        {
+                            <tr>
+                                <td>@(Item.Name + " " + Item.Family)</td>
+                                <td>@pe.GetHour(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.Date)).ToString("00") @pe.GetYear(Convert.ToDateTime(Item.Date))/@pe.GetMonth(Convert.ToDateTime(Item.Date))/@pe.GetDayOfMonth(Convert.ToDateTime(Item.Date))</td>
+                                <td>
+                                    <a class="btn btn-primary" asp-action="EditCustomer" asp-controller="Home" asp-route-Id="@Item.CustomerID">ویرایش</a>
+                                    <a class="btn btn-danger btndelete" id="@Item.CustomerID">حذف</a>
+                                </td>
+                            </tr>
+                        }
+                        }
+                        
+                    </tbody>
+                </table>
+            </div>
+
+
+
+            @if (ViewBag.PageCount > 1)
+            {
+                <ul class="pagination">
+
+                    @if (ViewBag.PageNow > 1)
+                    {
+                        <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Dashboard" asp-route-Page="1">«</a></li>
+                        <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Dashboard" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+                        <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Dashboard" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+                    }
+
+                    <li class="page-item active"><a class="page-link" asp-controller="Home" asp-action="Dashboard" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</a></li>
+
+                    @if (ViewBag.PageNow < ViewBag.PageCount)
+                    {
+                        <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Dashboard" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+                        <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Dashboard" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+                        <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Dashboard" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+                    }
+
+
+                </ul>
+            }
+        </div>
+    
+   
+        <div class="col-md-12 col-lg-6 col-sm-12 col-xs-12">
+            <h2>آخرین خرید های انجام شده</h2>
+            <br />
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>نام مشتری</th>
+                            <th>مبلغ خرید</th>
+                            <th>تاریخ</th>
+                            <th>استفاده اعتبار</th>
+                            <th>کارت هدیه</th>
+                            <th></th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @if (Model.LastBuys?.Count()==0)
+                    {
+                        <tr>
+                            <td>شما خرید ثبت شده ای ندارید</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var Item in Model.LastBuys)
+                        {
+                            <tr>
+                                <th>@Item.tbl_Customer.Name @Item.tbl_Customer.Family</th>
+                                <td>@Item.Cash.ToString("n0")</td>
+
+                                <td>@pe.GetYear(DateTime.Parse(Item.Date))/@pe.GetMonth(DateTime.Parse(Item.Date))/@pe.GetDayOfMonth(DateTime.Parse(Item.Date))</td>
+                                @if (Item.UseCredit)
+                                {
+                                    <td>بله</td>
+
+                                }
+                                else
+                                {
+                                    <td>خیر</td>
+
+                                }
+                                @if (Item.tbl_Customer.GiftCart)
+                                {
+                                    <td>بله</td>
+
+                                }
+                                else
+                                {
+                                    <td>خیر</td>
+
+                                }
+                                <td>
+                                    <a class="btn btn-outline-info" asp-controller="Home" asp-action="invoice" asp-route-Id="@Item.CashID">فاکتور</a>
+                                    <a class="btndeletee" id="@Item.CashID"><button class="btn btn-danger">حذف</button></a>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                    </tbody>
+                </table>
+            </div>
+
+
+        </div>
+    
+
+
+
+</div>
+<script>
+
+    var btn = document.querySelectorAll(".btndeletee");
+    for (var i = 0; i < btn.length; i++) {
+        btn[i].addEventListener("click", function (e) {
+            if (confirm("آیا میخواهید این گروه حذف شود؟")) {
+                e.target.parentElement.parentElement.parentElement.remove();
+                $.ajax({
+                    url: "/Home/DeleteBuy",
+                    data: { Id: e.target.parentElement.id },
+                    type: "Post",
+                    datatype: "Json",
+                    success: function (result) {
+                        if (!result) {
+                            alert("در حذف خرید مشکلی پیش آمد");
+                        }
+
+                    },
+                    error: function () {
+                        console.log("error");
+                    }
+                })
+
+            }
+        });
+
+
+    }
+
+</script>
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++) {
+        btn[i].addEventListener("click", function (e) {
+            if (confirm("آیا میخواهید این مشتری حذف شود؟")) {
+                window.location.pathname = "Home/DeleteCustomer/" + e.target.id;
+
+            }
+        });
+
+
+    }
+
+</script>

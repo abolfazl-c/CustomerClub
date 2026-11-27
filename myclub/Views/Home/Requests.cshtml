@@ -1,0 +1,136 @@
+﻿@model List<tbl_Customer>
+
+@{
+    ViewBag.Title = "مشاهده درخواست های عضویت";
+}
+@using System.Globalization
+@inject PersianCalendar pe
+<h1>درخواست های عضویت</h1>
+<br />
+<div class="alert alert-warning">
+    مشتریان شما میتوانند از طریق آدرس <a href="https://panel.narmafzaran.com/r/@User.Identity.Name">panel.narmafzaran.com/r/@User.Identity.Name</a> برای عضویت درخواست بفرستند.
+</div>
+<br />
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>نام</th>
+                <th>شماره موبایل</th>
+                <th>تاریخ ثبت</th>
+                <th>تاریخ تولد</th>
+                <th></th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Item in Model)
+            {
+                <tr>
+                    <td>@(Item.Name + " " +Item.Family)</td>
+                    <td>@Item.Mobile</td>
+                    <td>@pe.GetHour(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.Date)).ToString("00") @pe.GetYear(Convert.ToDateTime(Item.Date))/@pe.GetMonth(Convert.ToDateTime(Item.Date))/@pe.GetDayOfMonth(Convert.ToDateTime(Item.Date))</td>
+                    <td>@Item.Birth</td>
+
+                    <td>@pe.GetHour(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.Date)).ToString("00") @pe.GetYear(Convert.ToDateTime(Item.Date))/@pe.GetMonth(Convert.ToDateTime(Item.Date))/@pe.GetDayOfMonth(Convert.ToDateTime(Item.Date))</td>
+                    <td>
+                        @if (Item.Accepted)
+                        {
+                            <a class="btn btn-primary" asp-action="AddBuy" asp-controller="Home" asp-route-ID="@Item.CustomerID">ثبت خرید</a>
+                            <a class="btn btn-danger BtnDeleteRequest" id="@Item.CustomerID">حذف</a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-primary" asp-action="EditCustomer" asp-controller="Home" asp-route-Id="@Item.CustomerID">ویرایش و ثبت</a>
+                            <a class="btn btn-danger btndelete" id="@Item.CustomerID">حذف</a>
+                        }
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (ViewBag.PageCount > 1)
+{
+    <ul class="pagination">
+
+        @if (ViewBag.PageNow > 1)
+        {
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Requests" asp-route-Page="1">«</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Requests" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Requests" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+        }
+
+        <li class="page-item active"><a class="page-link" asp-controller="Home" asp-action="Requests" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</a></li>
+
+        @if (ViewBag.PageNow < ViewBag.PageCount)
+        {
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Requests" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Requests" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="Requests" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+        }
+
+
+    </ul>
+}
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    var BtnDeleteRequest = document.querySelectorAll(".BtnDeleteRequest");
+    for (var i = 0; i < btn.length; i++) {
+        btn[i].addEventListener("click", function (e) {
+            if (confirm("آیا میخواهید این مشتری حذف شود؟")) {
+                e.target.parentElement.parentElement.remove();
+                $.ajax({
+                    url: "/Home/DeleteCustomerAjax",
+                    data: { Id: e.target.id },
+                    type: "Post",
+                    datatype: "Json",
+                    success: function (result) {
+                        if (!result) {
+                            alert("در حذف مشتری مشکلی پیش آمد");
+                        }
+
+                    },
+                    error: function () {
+                        console.log("error");
+                    }
+                })
+
+            }
+        });
+
+
+    }
+
+
+    for (var i = 0; i < BtnDeleteRequest.length; i++) {
+        BtnDeleteRequest[i].addEventListener("click", function (e) {
+            if (confirm("آیا میخواهید این درخواست حذف شود؟")) {
+                e.target.parentElement.parentElement.remove();
+                $.ajax({
+                    url: "/Home/DeleteRequestAjax",
+                    data: { Id: e.target.id },
+                    type: "Post",
+                    datatype: "Json",
+                    success: function (result) {
+                        if (!result) {
+                            alert("در حذف درخواست مشکلی پیش آمد");
+                        }
+
+                    },
+                    error: function () {
+                        console.log("error");
+                    }
+                })
+
+            }
+        });
+
+
+    }
+
+</script>

@@ -1,0 +1,381 @@
+﻿@model AddCustomerViewModel
+@{
+    ViewData["Title"] = "افزودن کاربر";
+
+}
+
+<form method="post">
+    
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+
+                    <b>نام*</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-user"></i>
+                        </span>
+                        <div class="form-line">
+
+
+                            <input asp-for="Name" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Name"></span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-3">
+
+
+                    <b>نام خانوادگی*</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-user"></i>
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="Family" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Family"></span>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div class="col-md-3">
+                    <b>تلفن همراه*</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-mobile"></i>
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Mobile" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Mobile"></span>
+
+
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>تلفن همراه معرف</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-mobile"></i>
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="SubMobile" class="form-control" />
+                            <span class="text-danger" asp-validation-for="SubMobile"></span>
+
+
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>تلفن ثابت</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="material-icons">phone</i>
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="Tell" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Tell"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>تاریخ تولد</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Birth" class="form-control" data-jdp />
+                            <span class="text-danger" asp-validation-for="Birth"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <b>کد کاربری*</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-credit-card"></i>
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="Code" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Code"></span>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <b>اعتبار اولیه</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-money"></i>
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Price" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Price"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+                    <b>گروه مشتری</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select asp-for="CustomerGroup" class="form-control">
+                                <option></option>
+                                @foreach (var Item in Model.ListCustomerGroup)
+                                {
+                                    <option>@Item.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="col-md-3">
+                    <b>ایمیل</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-email"></i>
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="Email" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Email"></span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-3">
+                    <b>استان</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-location-pin"></i>
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="State" class="form-control" />
+                            <span class="text-danger" asp-validation-for="State"></span>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <b>شهر</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-location-pin"></i>
+                        </span>
+                        <div class="form-line focused">
+
+                            <input asp-for="City" class="form-control" />
+                            <span class="text-danger" asp-validation-for="City"></span>
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-3">
+                    <b>آدرس</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-location-pin"></i>
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="Extra" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Extra"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <b>توضیحات</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+                            <i class="menu-icon ti-wand"></i>
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="info" class="form-control" />
+                            <span class="text-danger" asp-validation-for="info"></span>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.tbl_CustomField.Count() > 0)
+                {
+                    for (int i = 0; i < Model.tbl_CustomField.Count(); i++)
+                    {
+                        <div class="col-md-3">
+                            <b>@Model.tbl_CustomField[i].FieldName</b>
+                            <div class="input-group">
+                                <span class="input-group-addon">
+
+                                </span>
+                                <div class="form-line">
+
+                                    @if (Model.CustomValues.Count() > i)
+                                    {
+                                        <input name="CustomValues" value="@Model.CustomValues[i]" class="form-control" />
+                                    }
+                                    else
+                                    {
+                                        <input name="CustomValues" class="form-control" />
+                                    }
+
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                }
+
+                <br />
+                <br />
+                <div class="col-md-6 mt-4">
+                    <input type="submit" class="btn btn-success" value="ذخیره" />
+                    <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+
+                </div>
+
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+</form>
+<h2>آخرین مشتریان ثبت شده</h2>
+<br />
+
+<partial name="_CustomersList" model="Model.tbl_Customer" />
+
+
+
+
+@section Scripts{
+    <script>
+        jalaliDatepicker.startWatch();
+    </script>
+
+    <script>
+        document.getElementById("Mobile").addEventListener("keydown",
+        function (e)
+        {
+            toEnglishNumber(e.target.value, "Mobile");
+            });
+        document.getElementById("Mobile").addEventListener("change",
+            function (e) {
+                toEnglishNumber(e.target.value, "Mobile");
+            });
+        function toEnglishNumber(strNum, name) {
+            var pn = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+            var en = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+            var cache = strNum;
+            for (var i = 0; i < 10; i++) {
+                var regex_fa = new RegExp(pn[i], 'g');
+                cache = cache.replace(regex_fa, en[i]);
+            }
+            $('#' + name).val(cache);
+        }
+    </script>
+    <script>
+
+        $(document).keypress(
+            function (event) {
+                if (event.which == '13') {
+                    event.preventDefault();
+                }
+            });
+    </script>
+}
+
+<script>
+    $("#btnRead").click(function () {
+        $("#txtCode").val("");
+
+        $("#txtCode").attr('disabled', !$("#txtCode").attr('disabled'));
+        $("#txtCode").focus();
+
+    });
+
+
+</script>
+<script>
+
+
+    $('#chkPrice').change(function () {
+        $("#txtPrice").prop("disabled", !$(this).is(':checked'));
+    });
+
+
+</script>
+
+<script>
+
+
+    $('#chkPass').change(function () {
+        $("#txtPass").prop("disabled", !$(this).is(':checked'));
+    });
+
+
+</script>
+
+<script>
+
+
+    $('#chkMarketer').change(function () {
+        $("#txtMarketerMobile").prop("disabled", !$(this).is(':checked'));
+    });
+
+
+</script>
+<script>
+
+    function myFunction() {
+        document.getElementById("txtCode").disabled = false;
+    }
+</script>
+
+
+
+

@@ -1,0 +1,88 @@
+﻿@model IEnumerable<tbl_SupportTicket>
+
+@{
+    ViewData["Title"] = "تیکت ها";
+    Layout = "_AdminLayout";
+}
+
+@inject PersianCalendar pe
+<br>
+<br>
+<br>
+<br>
+<br>
+<div class="row">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>
+                عنوان
+            </th>
+            <th>
+                تاریخ
+            </th>
+            <th>
+                نام کاربری
+            </th>
+            <th>
+                راه ارتباط
+            </th>
+            <th>توضیحات</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @item.Title
+            </td>
+            <td>
+                @pe.GetHour(item.Date).ToString("00"):@pe.GetMinute(item.Date).ToString("00"):@pe.GetSecond(item.Date).ToString("00") @pe.GetYear(item.Date)/@pe.GetMonth(item.Date)/@pe.GetDayOfMonth(item.Date)
+            </td>
+            <td>
+                @item.tbl_admin.UserName
+            </td>
+            <td>
+                @item.tbl_ContactMethod.Name
+            </td>
+            <td class="col-md-3">
+                <p>
+                    @item.Description
+                </p>
+            </td>
+            <td>
+                <a asp-action="LoginToAccount" asp-route-Id="@item.tbl_admin.AdminID">ورود به پنل</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+    </div>
+</div>
+@if (ViewBag.PageCount > 1)
+{
+    <ul class="pagination">
+
+        @if (ViewBag.PageNow > 1)
+        {
+            <li class="page-item"><a class="page-link" asp-action="Tickets" asp-route-Page="1">«</a></li>
+            <li class="page-item"><a class="page-link" asp-action="Tickets" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+            <li class="page-item"><a class="page-link" asp-action="Tickets" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+        }
+
+        <li class="page-item active"><button class="page-link" asp-action="Tickets" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</button></li>
+
+        @if (ViewBag.PageNow < ViewBag.PageCount)
+        {
+            <li class="page-item"><a class="page-link" asp-action="Tickets" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+            <li class="page-item"><a class="page-link" asp-action="Tickets" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+            <li class="page-item"><a class="page-link" asp-action="Tickets" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+        }
+
+
+    </ul>
+}

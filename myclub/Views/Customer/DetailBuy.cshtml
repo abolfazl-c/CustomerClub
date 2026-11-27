@@ -1,0 +1,33 @@
+﻿@model tbl_Buy
+@{
+    ViewData["Title"] = "مشاهده محصولات خریداری شده";
+    Layout = "_CustomerLayout";
+
+}
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>نام محصول</th>
+                <th>قیمت</th>
+                <th>تعداد</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Item in Model.tbl_ProductToBuy)
+            {
+            <tr>
+
+                <td>@Item.tbl_Product.Name</td>
+                <td>@Item.tbl_Product.Price.ToString("n0")</td>
+                <td>@Item.Count</td>
+               
+
+
+            </tr>
+            }
+
+        </tbody>
+    </table>
+
+</div>

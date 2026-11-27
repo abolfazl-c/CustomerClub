@@ -1,0 +1,103 @@
+﻿@model ProductGroupViewModel
+
+@{
+    ViewData["Title"] = "ویرایش گروه کالا";
+}
+
+<form method="post">
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+                    <b>نام گروه</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Name" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Name"></span>
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-3">
+
+
+                    <b>درصد تخفیف</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="PercentOff" class="form-control" />
+                            <span class="text-danger" asp-validation-for="PercentOff"></span>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div class="col-md-3">
+                    <b>تخفیف تا تاریخ</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Date" class="form-control" data-jdp />
+                            <span class="text-danger" asp-validation-for="Date"></span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>پیامک یادآوری</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select asp-for="SMSReminderID" class="form-control">
+                                <option value="none">هیچ کدام</option>
+                                @foreach (var Item in Model.tbl_SMSReminder)
+                                {
+                                    <option value="@Item.ID">@Item.Title</option>
+                                }
+                            </select>
+                        </div>
+                        <span class="text-danger" asp-validation-for="SMSReminderID"></span>
+
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <input type="submit" class="btn btn-success" value="ذخیره" />
+                    <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+</form>
+
+@section Scripts{
+    <script>
+        jalaliDatepicker.startWatch();
+    </script>
+
+}

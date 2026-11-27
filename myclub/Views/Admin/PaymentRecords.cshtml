@@ -1,0 +1,74 @@
+﻿@model List<tbl_AccountRenewal>
+@{
+    ViewData["Title"] = "سوابق خرید";
+    Layout = "_AdminLayout";
+}
+@inject PersianCalendar pe
+<br>
+<br>
+<br>
+<br>
+<br>
+<div class="row">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>تعداد پیامک</th>
+                    <th>تعداد ماه</th>
+                    <th>تعداد مشتریان</th>
+                    <th>تعداد صندوقدار</th>
+                    <th>وضعیت پرداخت</th>
+                    <th>تاریخ</th>
+                    <th>کد تخفیف</th>
+                    <th>شماره تلفن</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var Item in Model)
+                {
+                    <tr>
+                        <th>@Item.SMS</th>
+                        <td>@Item.Month</td>
+                        <td>@Item.Customer</td>
+                        <td>@Item.Cashier</td>
+                        <td>@((Item.IsFinally)?"پرداخت شده": "پرداخت نشده")</td>
+                        <td>@pe.GetHour(Convert.ToDateTime(Item.CreateTime)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.CreateTime)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.CreateTime)).ToString("00") @pe.GetYear(Convert.ToDateTime(Item.CreateTime))/@pe.GetMonth(Convert.ToDateTime(Item.CreateTime))/@pe.GetDayOfMonth(Convert.ToDateTime(Item.CreateTime))</td>
+                        <td>@((Item.DiscountCodeID!=null)? Item.tbl_AdminDiscountCode.DiscountCode:"")</td>
+                        <td>@((Item.tbl_admin.PhoneNumber!=null)? Item.tbl_admin.PhoneNumber:"")</td>
+                        <td>
+                            <a class="btn btn-outline-info" asp-controller="Admin" asp-action="PaymentInvoice" asp-route-ID="@Item.Id">فاکتور</a>
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@if (ViewBag.PageCount > 1)
+{
+    <ul class="pagination">
+
+        @if (ViewBag.PageNow > 1)
+        {
+            <li class="page-item"><a class="page-link" asp-controller="Admin" asp-action="PaymentRecords" asp-route-Page="1">«</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Admin" asp-action="PaymentRecords" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Admin" asp-action="PaymentRecords" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+        }
+
+        <li class="page-item active"><a class="page-link" asp-controller="Admin" asp-action="PaymentRecords" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</a></li>
+
+        @if (ViewBag.PageNow < ViewBag.PageCount)
+        {
+            <li class="page-item"><a class="page-link" asp-controller="Admin" asp-action="PaymentRecords" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Admin" asp-action="PaymentRecords" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Admin" asp-action="PaymentRecords" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+        }
+
+
+    </ul>
+}

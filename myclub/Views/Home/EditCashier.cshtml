@@ -1,0 +1,201 @@
+﻿@model CashierViewModel
+@{
+    ViewData["Title"] = "ویرایش همکار";
+}
+<form method="post">
+    <a class="btn btn-primary waves-effect btndelete" id="@Model.Id">حذف همکار</a>
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+                    <b>نام همکار*</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+
+                            <input asp-for="Name" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Name"></span>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-4">
+
+
+                    <b>نام خانوادگی*</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+                            <input asp-for="Family" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Family"></span>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div class="col-md-4">
+                    <b>نام کاربری</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <input asp-for="UserName" class="form-control" />
+                            <span class="text-danger" asp-validation-for="UserName"></span>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <b>کلمه عبور</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <input asp-for="Pass" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Pass"></span>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <b>سمت همکار</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <input asp-for="Position" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Position"></span>
+
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <br />
+                <br />
+                <br />
+                <div class="col-6">
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToCustomer" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به کاربران
+                        </span>
+                    </label>
+                    <br />
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToCustomerGroup" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به گروه کاربران
+                        </span>
+                    </label>
+                    <br />
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToReportCustomer" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به گزارشات مشتریان
+                        </span>
+                    </label>
+                    <br />
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToProduct" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به محصولات
+                        </span>
+                    </label>
+                    <br />
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToProductGroup" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به گروه محصولات
+                        </span>
+                    </label>
+                    <br />
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToBuy" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به خرید
+                        </span>
+                    </label>
+                    <br />
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToReportBuy" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به گزارشات خرید
+                        </span>
+                    </label>
+                    <br />
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToCashier" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به اپراتور
+                        </span>
+                    </label>
+                    <br />
+                    <label class="checkbox">
+                        <span class="ChkBoxClass">
+                            <input asp-for="ToSMS" class="form-control" />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به ارسال پیامک
+                        </span>
+                    </label>
+                    <br />
+                </div>
+                
+                <div class="col-12">
+                    <br />
+                    <br />
+
+                </div>
+                <div class="col-md-12 ">
+                    <input type="submit" class="btn btn-success" value="ویرایش" />
+                    <a asp-action="AddCashier" asp-controller="Home" class="btn btn-danger">انصراف</a>
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+</form>
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++) {
+        btn[i].addEventListener("click", function (e) {
+            if (confirm("آیا میخواهید این همکار حذف شود؟")) {
+                window.location.pathname = "Home/DeleteCashier/" + e.target.id;
+
+            }
+        });
+
+
+    }
+
+</script>

@@ -1,0 +1,122 @@
+﻿@model List<tbl_Notifications>
+@{
+    ViewData["Title"] = "اعلان های ارسال شده به گروه ها";
+    string random = "";
+
+}
+@functions {
+
+    string CreateRandom(string chars, int length)
+    {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < length; i++)
+        {
+            Random random = new Random(Guid.NewGuid().GetHashCode());
+            char randomChar = chars[random.Next(0, chars.Length)];
+            sb.Append(randomChar);
+        }
+        return sb.ToString();
+    }
+}
+@inject PersianCalendar pe
+<br />
+
+<h2>اعلان های ارسال شده به گروه ها</h2>
+<br />
+<br />
+<div class="row">
+
+    @foreach (var Item in Model)
+    {
+        <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+            <div class="card">
+                <div class="header bg-cyan">
+                    <h2>
+                        @pe.GetHour(Item.DateSend):@pe.GetMinute(Item.DateSend):@pe.GetSecond(Item.DateSend) @pe.GetYear(Item.DateSend)/@pe.GetMonth(Item.DateSend)/@pe.GetDayOfMonth(Item.DateSend)
+
+                    </h2>
+                    <a class="btn btn-danger pull-right btndelete" id="@Item.Id">حذف</a>
+                </div>
+                <div class="body border">
+                    متن ارسالی : @Item.Text
+                    <br />
+                    <br />
+                    @{
+                        random = CreateRandom("abcdefghigklmnoprstuxwyz", 10);
+                    }
+                    <button type="button" class="btn btn-primary mb-3" data-toggle="collapse" data-target="#@random">مشاهده گروه ها</button>
+                   
+
+                    <div id="@random" class="collapse">
+                        @if (Item.SendToAll)
+                        {
+                            <span class="label bg-blue-grey m-b-10">ارسال شده به همه</span>
+                        }
+                        else
+                        {
+                            @foreach (var SentNotifToCustomer in Item.tbl_NotificationsToCustomer)
+                            {
+                                <span class="label bg-blue-grey m-b-10">@SentNotifToCustomer.tbl_CustomerGroup.Name</span>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (ViewBag.PageCount > 1)
+    {
+        <ul class="pagination">
+
+            @if (ViewBag.PageNow > 1)
+            {
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSGroupSent" asp-route-Page="1">«</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSGroupSent" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSGroupSent" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+            }
+
+            <li class="page-item active"><a class="page-link" asp-controller="Home" asp-action="ShowSMSGroupSent" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</a></li>
+
+            @if (ViewBag.PageNow < ViewBag.PageCount)
+            {
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSGroupSent" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSGroupSent" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+                <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="ShowSMSGroupSent" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+            }
+
+
+        </ul>
+    }
+</div>
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++) {
+        btn[i].addEventListener("click", function (e) {
+            if (confirm("آیا میخواهید این اعلان حذف شود؟")) {
+                e.target.parentElement.parentElement.parentElement.remove();
+                $.ajax({
+                    url: "/Home/DeleteNotificationAjax",
+                    data: { Id: e.target.id },
+                    type: "Post",
+                    datatype: "Json",
+                    success: function (result) {
+                        if (!result) {
+                            alert("در حذف اعلان مشکلی پیش آمد");
+                        }
+
+                    },
+                    error: function () {
+                        console.log("error");
+                    }
+                })
+
+            }
+        });
+
+
+    }
+
+</script>

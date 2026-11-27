@@ -1,0 +1,59 @@
+﻿@model CustomerLoginViewModel
+@{
+    ViewData["Title"] = "ورود به سایت - مشتری";
+    Layout = "_LoginLayout";
+}
+
+<div class="wrapper fadeInDown">
+    <div id="formContent">
+        <!-- Tabs Titles -->
+        <!-- Icon -->
+        <div class="fadeIn first">
+            <img src="~/Images/CustomerLogin.svg" id="icon" alt="User Icon" />
+        </div>
+
+        <!-- Login Form -->
+        <form method="post">
+            <input type="text" id="login" class="fadeIn second" asp-for="Mobile" placeholder="شماره موبایل خود را وارد نمایید">
+            <br />
+            <span class="text-danger" asp-validation-for="Mobile"></span>
+
+
+            <input type="submit" class="fadeIn fourth" value="ورود">
+        </form>
+
+        <!-- Remind Passowrd -->
+        <div id="formFooter">
+            <a class="underlineHover" asp-action="CashierLogin">ورود اپراتور</a>
+            <br />
+            <a class="underlineHover" asp-action="Index">ورود مدیر</a>
+        </div>
+
+    </div>
+</div>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById("login").addEventListener("keydown",
+        function (e)
+        {
+            toEnglishNumber(e.target.value, "login");
+            });
+        document.getElementById("login").addEventListener("change",
+            function (e) {
+                toEnglishNumber(e.target.value, "login");
+            });
+        function toEnglishNumber(strNum, name) {
+            var pn = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+            var en = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+            var cache = strNum;
+            for (var i = 0; i < 10; i++) {
+                var regex_fa = new RegExp(pn[i], 'g');
+                cache = cache.replace(regex_fa, en[i]);
+            }
+            $('#' + name).val(cache);
+        }
+    </script>
+
+}

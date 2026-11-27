@@ -1,0 +1,76 @@
+﻿@model NotificationsToAdminsViewModel
+@{
+    ViewData["Title"] = "ارسال اعلان به مدیران";
+    Layout = "_AdminLayout";
+}
+<style>
+    .label-info {
+        cursor: pointer;
+    }
+</style>
+<form method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <table class="table table-borderless">
+                <thead>
+                    <tr>
+                        <th>
+                        </th>
+                        <th>نام کاربر</th>
+                        <th>نام فروشگاه</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var Item in Model.Admins)
+                    {
+                        <tr>
+                            <td class="col-3">
+                                <label class="checkbox">
+                                    <span class="ChkBoxClass">
+                                        <input type="checkbox" value="@Item.AdminID" name="SelectedAdmins" checked="checked" class="form-control" />
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                </label>
+                            </td>
+                            <td>@Item.Name @Item.Family</td>
+                            <td>@Item.ShopName</td>
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <b>عنوان</b>
+            <div class="input-group">
+
+                <div class="form-line">
+
+
+                    <input asp-for="Title" class="form-control" />
+                    <span class="text-danger" asp-validation-for="Title"></span>
+                </div>
+            </div>
+
+            <label>مطلب</label>
+            <textarea asp-for="HTML" id="content" class="form-control">
+
+            </textarea>
+            <span class="text-danger" asp-validation-for="HTML"></span>
+        </div>
+    </div>
+    <input type="submit" class="btn btn-success" value="ارسال" />
+
+</form>
+<br />
+<br />
+
+
+<script src="~/ckeditor/ckeditor.js"></script>
+<script src="~/ckeditor/translations/fa.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script>
+
+    CKEDITOR.replace('content');
+</script>

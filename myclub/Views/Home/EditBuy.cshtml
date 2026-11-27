@@ -1,0 +1,543 @@
+﻿@model EditBuyViewModel
+@{
+    ViewData["Title"] = "ویرایش خرید";
+
+}
+
+<form method="post">
+
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+
+                    <b>نام</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">@Model.tbl_Buy.tbl_Customer.Name @Model.tbl_Buy.tbl_Customer.Family</h4>
+
+                    </div>
+                </div>
+                @if (Model.tbl_Buy.tbl_Customer.CustomerGroup_FK != null && Model.tbl_Buy.tbl_Customer.tbl_CustomerGroup.IsActive == true)
+                {
+                    <div class="col-md-3">
+
+                        <b>نام گروه</b>
+                        <div class="input-group">
+
+
+                            <h4 class="mt-4">@Model.tbl_Buy.tbl_Customer.tbl_CustomerGroup.Name</h4>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+
+                        <b>درصد تخفیف گروه</b>
+                        <div class="input-group">
+
+
+                            <h4 class="mt-4" id="CustomerGroupOff">@Model.tbl_Buy.tbl_Customer.tbl_CustomerGroup.BuyPercent %</h4>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <b>اعتبار</b>
+                        <div class="input-group">
+                            <h4 class="m-4">@Model.tbl_Buy.tbl_Customer.Price.ToString("n0")</h4>
+                            <center>
+                                <label class="checkbox">
+                                    <span class="ChkBoxClass">
+                                        <input asp-for="tbl_Buy.UseCredit" id="UseCredit" class="form-control" />
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;استفاده از اعتبار
+                                    </span>
+                                </label>
+                            </center>
+
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 d-none" id="MaxBuyDayPrice">
+
+                        <b>سقف خرید روزانه</b>
+                        <div class="input-group">
+
+
+                            <h4 class="mt-4" id="CustomerGroupOff">@Model.tbl_Buy.tbl_Customer.tbl_CustomerGroup.MaxBuyDey.ToString("n0")</h4>
+
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="col-md-3 @((Model.tbl_Buy.tbl_Customer.GiftCart)?"d-none":"")">
+
+                        <b>نام گروه</b>
+                        <div class="input-group">
+
+
+                            <h4 class="mt-4">-</h4>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3 @((Model.tbl_Buy.tbl_Customer.GiftCart)?"d-none":"")">
+
+                        <b>درصد تخفیف گروه</b>
+                        <div class="input-group">
+
+
+                            <h4 class="mt-4" id="CustomerGroupOff">0</h4>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <b>اعتبار</b>
+                        <div class="input-group">
+                            <h4 class="m-4">@Model.tbl_Buy.tbl_Customer.Price.ToString("n0")</h4>
+                            <center>
+                                <label class="checkbox">
+                                    <span class="ChkBoxClass">
+                                        <input asp-for="tbl_Buy.UseCredit" id="UseCredit" class="form-control" />
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;استفاده از اعتبار
+                                    </span>
+                                </label>
+                            </center>
+
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 d-none" id="MaxBuyDayPrice">
+
+                        <b>سقف خرید روزانه</b>
+                        <div class="input-group">
+
+
+                            <h4 class="mt-4" id="CustomerGroupOff">@Model.tbl_Buy.tbl_Customer.Price.ToString("n0")</h4>
+
+                        </div>
+                    </div>
+                }
+
+
+                <div class="col-md-3">
+                    <b>مبلغ خرید</b>
+                    <div class="input-group">
+
+                        <div class="form-line">
+                            <input asp-for="tbl_Buy.Cash" class="form-control" type="number" id="PriceBuy" />
+                            <span class="text-danger" asp-validation-for="tbl_Buy.Cash"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+
+                    <b>مبلغ قابل پرداخت</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4" id="FinalPrice">
+                            @if (Model.tbl_Buy.UseCredit)
+                            {
+                                @Model.tbl_Buy.ReceivedCash.ToString("n0")
+                            }
+                            else
+                            {
+                                @Model.tbl_Buy.Cash.ToString("n0")
+
+                            }
+                        </h4>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                    <b>مبلغ ذخیره در کارت</b>
+                    <div class="input-group">
+
+
+                        @if (Model.tbl_Buy.UseCredit)
+                        {
+                            <h4 class="mt-4" id="SaveCash">0</h4>
+                        }
+                        else
+                        {
+                            <h4 class="mt-4" id="SaveCash">@((Model.tbl_Buy.Cash - Model.tbl_Buy.ReceivedCash).ToString("n0"))</h4>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-md-3 @((Model.tbl_Buy.tbl_Customer.GiftCart)?"d-none":"")">
+
+                    <b>پورسانت معرف</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4" id="SubCash">@Model.tbl_Buy.SubPrice</h4>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>شماره فاکتور</b>
+                    <div class="input-group">
+                        <input class="form-control" asp-for="tbl_Buy.FactorNumber" />
+                        <span class="text-danger" asp-validation-for="tbl_Buy.FactorNumber"></span>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+
+    <input type="submit" class="btn btn-success" value="ویرایش" />
+    <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+
+    <div class="body table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>نام محصول</th>
+                    <th>قیمت</th>
+                    <th>گروه</th>
+                    <th>تخفیف</th>
+                    <th>قیمت نهایی</th>
+                    <th>تعداد</th>
+
+                </tr>
+            </thead>
+            <tbody id="FormTable">
+                @foreach (var Item in Model.tbl_Buy.tbl_ProductToBuy)
+                {
+                    @if (Item.IsActive)
+                    {
+                        <tr class="Product">
+                            <input type="hidden" name="ProductsId" value="@Item.ProductId" />
+                            <td class="Delete">
+                                <button type="button" class="btn btn-default btn-circle waves-effect waves-circle waves-float">
+                                    ✕
+                                </button>
+                            </td>
+                            <td>@Item.tbl_Product.Name</td>
+                            <td class="ProductPrice">@Item.tbl_Product.Price.ToString("n0")</td>
+
+                            @if (Item.tbl_Product.GroupId == null || Item.tbl_Product.tbl_ProductGroup.DateActive == false)
+                            {
+                                <td></td>
+                                <td>@Item.tbl_Product.PercentOff %</td>
+                                <td class="ProductPriceOff">
+                                    @(
+                        (Item.tbl_Product.Price - ((Item.tbl_Product.Price * Item.tbl_Product.PercentOff) / 100)).ToString("n0")
+                        )
+                                </td>
+
+                            }
+                            else
+                            {
+                                <td>@Item.tbl_Product.tbl_ProductGroup.Name</td>
+                                <td>@(Item.tbl_Product.PercentOff + Item.tbl_Product.tbl_ProductGroup.PercentOff) %</td>
+                                <td class="ProductPriceOff">
+                                    @(
+                        (Item.tbl_Product.Price-((Item.tbl_Product.Price * (Item.tbl_Product.PercentOff + Item.tbl_Product.tbl_ProductGroup.PercentOff)) / 100)).ToString("n0")
+                        )
+                                </td>
+                            }
+
+                            <td class="col-1">
+                                <input name="ProductsCount" type="number" class="form-control" value="1" min="1" />
+                            </td>
+
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+
+</form>
+<br />
+<br />
+<br />
+<div class="col-md-6">
+
+    <b>جستوجو نام محصول</b>
+    <div class="input-group">
+
+
+        <input class="form-control" id="SearchInput" placeholder="نام محصول را وارد کنید" type="text" />
+
+    </div>
+</div>
+<div class="body table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th></th>
+                <th>نام محصول</th>
+                <th>قیمت</th>
+                <th>گروه</th>
+                <th>تخفیف</th>
+                <th>قیمت نهایی</th>
+                <th>تعداد</th>
+
+            </tr>
+        </thead>
+        <tbody id="SearchForm">
+            @foreach (var Item in Model.Products)
+            {
+                <tr class="Product">
+                    <input type="hidden" name="ProductsId" value="@Item.ProductID" />
+                    <td class="Delete">
+                        <button type="button" class="btn btn-default btn-circle waves-effect waves-circle waves-float">
+                            ✕
+                        </button>
+                    </td>
+                    <td>@Item.Name</td>
+                    <td class="ProductPrice">@Item.Price.ToString("n0")</td>
+
+                    @if (Item.GroupId == null || Item.tbl_ProductGroup.DateActive == false)
+                    {
+                        <td></td>
+                        <td>@Item.PercentOff %</td>
+                        <td class="ProductPriceOff">
+                            @(
+                        (Item.Price - ((Item.Price * Item.PercentOff) / 100)).ToString("n0")
+                        )
+                        </td>
+
+                    }
+                    else
+                    {
+                        <td>@Item.tbl_ProductGroup.Name</td>
+                        <td>@(Item.PercentOff + Item.tbl_ProductGroup.PercentOff) %</td>
+                        <td class="ProductPriceOff">
+                            @(
+                        (Item.Price-((Item.Price * (Item.PercentOff + Item.tbl_ProductGroup.PercentOff)) / 100)).ToString("n0")
+                        )
+                        </td>
+                    }
+
+                    <td class="col-1">
+                        <input name="ProductsCount" type="number" class="form-control" value="1" min="1" />
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+@section Scripts{
+
+    <script>
+        var MaxBuyDay = 0;
+        var Subpercent = 0;
+    </script>
+    @if (Model.tbl_Buy.tbl_Customer.CustomerGroup_FK != null && Model.tbl_Buy.tbl_Customer.tbl_CustomerGroup.IsActive == true)
+    {
+        <script>
+            MaxBuyDay = @Model.tbl_Buy.tbl_Customer.tbl_CustomerGroup.MaxBuyDey;
+            Subpercent =@Model.tbl_Buy.tbl_Customer.tbl_CustomerGroup.SubPercent;
+        </script>
+    }
+    else
+    {
+        <script>
+            MaxBuyDay = @Model.tbl_Buy.tbl_Customer.Price;
+        </script>
+    }
+    <script>
+
+        var selectbtn = document.querySelectorAll("tr[class='Product']"),
+            FormTable = document.getElementById("FormTable"),
+            show = false,
+            PriceBuy = document.getElementById("PriceBuy"),
+            UseCredit = document.getElementById("UseCredit"),
+            credit = @Model.tbl_Buy.tbl_Customer.Price,
+            SearchInput = document.getElementById("SearchInput"),
+            search = 0,
+            SearchForm = document.getElementById("SearchForm");
+        PriceBuy.value = parseInt(PriceBuy.value).toFixed(0);
+        for (let i = 0; i < selectbtn.length; i++) {
+        AddEventClick(selectbtn[i]);
+    }
+    function AddEventClick(element) {
+        element.addEventListener("click", function (e) {
+            if (e.target.parentElement.className == "Delete") {
+                e.target.parentElement.parentElement.remove();
+            }
+            else {
+
+                if (e.target.parentElement.tagName == "TR") {
+                    if (!CheckExist(e.target.parentElement.children[0].value)) {
+                        if (!show) {
+                            document.getElementById("Hidden").style.display = "block";
+                            show = true;
+                        }
+                        let Child = e.target.parentElement.outerHTML;
+                        let TdCount = FormTable.querySelectorAll("td[class='col-1']");
+                        let values = [];
+                        for (let i = 0; i < TdCount.length; i++) {
+                            values.push(TdCount[i].children[0].value);
+                        }
+                        FormTable.innerHTML += Child;
+                        for (let i = 0; i < FormTable.children.length; i++) {
+                            if (values[i]) {
+                                FormTable.querySelectorAll("td[class='col-1']")[i].children[0].value = values[i];
+                            }
+                            FormTable.querySelectorAll("input[name='ProductsCount']")[i].addEventListener("change", function () {
+                                computation();
+                            });
+                            AddEventClick(FormTable.children[i]);
+                        }
+                    }
+                }
+
+
+            }
+            computation();
+        });
+    }
+
+    function CheckExist(Value) {
+        let TR = FormTable.querySelectorAll("tr[class='Product']");
+        for (let j = 0; j < TR.length; j++) {
+            if (TR[j].children[0].value == Value) {
+                TR[j].querySelector("td[class='col-1']").children[0].value++;
+                return true;
+
+            }
+        }
+        return false;
+    }
+    UseCredit.addEventListener("click", function () {
+        document.getElementById("MaxBuyDayPrice").classList.toggle("d-none");
+        computation();
+    });
+        document.getElementById("PriceBuy").addEventListener("keyup", FinalComputation);
+    function computation() {
+
+        let AllProductPrice = PriceBuy.value;
+        if (UseCredit.checked)
+        {
+            let ProductPrice = FormTable.querySelectorAll(".ProductPrice");
+            for (let i = 0; i < ProductPrice.length; i++) {
+                let price = parseInt(ProductPrice[i].innerHTML.replace(",", ""));
+                let count = parseInt(FormTable.querySelectorAll("input[name='ProductsCount']")[i].value);
+                AllProductPrice = price * count;
+            }
+        }
+        else
+        {
+            let ProductPrice = FormTable.querySelectorAll(".ProductPriceOff");
+            for (let i = 0; i < ProductPrice.length; i++) {
+                let price = parseInt(ProductPrice[i].innerHTML.replace(",", ""));
+                let count = parseInt(FormTable.querySelectorAll("input[name='ProductsCount']")[i].value);
+                AllProductPrice = price * count;
+            }
+        }
+
+        PriceBuy.value =AllProductPrice;
+        FinalComputation();
+    }
+    function FinalComputation() {
+
+        if (UseCredit.checked)
+        {
+            document.getElementById("SaveCash").innerHTML = "0";
+            document.getElementById("SubCash").innerHTML = "0";
+            if (credit > MaxBuyDay) {
+                if (PriceBuy.value > MaxBuyDay)
+                {
+                    let Final = PriceBuy.value - MaxBuyDay;
+                    document.getElementById("FinalPrice").innerHTML = parseInt(Final).toLocaleString('en-us', { minimumFractionDigits: 0 });
+                }
+                else
+                {
+                    document.getElementById("FinalPrice").innerHTML = 0;
+                }
+
+            }
+            else
+            {
+                let Final = PriceBuy.value - credit;
+                if (Final < 0) {
+                    Final = 0;
+                }
+                document.getElementById("FinalPrice").innerHTML = parseInt(Final).toLocaleString('en-us', { minimumFractionDigits: 0 });
+
+            }
+
+        }
+        else
+        {
+            let Final = (PriceBuy.value * parseInt(document.getElementById("CustomerGroupOff").innerHTML)) / 100;
+            document.getElementById("SaveCash").innerHTML = parseInt(Final).toLocaleString('en-us', { minimumFractionDigits: 0 });
+            Final = PriceBuy.value;
+            document.getElementById("FinalPrice").innerHTML = parseInt(Final).toLocaleString('en-us', { minimumFractionDigits: 0 });
+            document.getElementById("SubCash").innerHTML = parseInt((PriceBuy.value * Subpercent) / 100).toLocaleString('en-us', { minimumFractionDigits: 0 });
+
+        }
+
+    }
+
+    SearchInput.addEventListener("input", function ()
+    {
+
+
+
+            if (search != parseInt((SearchInput.value.trim().length / 2))) {
+                search = parseInt((SearchInput.value.trim().length / 2));
+
+                $.ajax({
+                    url: "/Home/FindProduct",
+                    data: { Name: SearchInput.value.trim() },
+                    type: "Post",
+                    datatype: "Json",
+                    success: function (result) {
+                        if (result.length > 0)
+                        {
+                            SearchForm.innerHTML = "";
+                            for (let i = 0; i < result.length; i++) {
+                                SearchForm.innerHTML += result[i];
+
+                            }
+                            for (let i = 0; i < SearchForm.querySelectorAll("tr[class='Product']").length; i++) {
+                                AddEventClick(SearchForm.querySelectorAll("tr[class='Product']")[i]);
+
+                            }
+                        }
+
+
+
+                    },
+                    error: function () {
+                        console.log("error");
+                    }
+                })
+
+
+            }
+
+    });
+
+    </script>
+}

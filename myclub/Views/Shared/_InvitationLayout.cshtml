@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html class="h-100 w-100 card">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewData["Title"]</title>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <!-- Favicon-->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+    <!-- Plugins Core Css -->
+    <link href="~/assets/css/app.min.css" rel="stylesheet">
+    <link href="~/assets/js/bundles/materialize-rtl/materialize-rtl.min.css" rel="stylesheet">
+    <!-- Custom Css -->
+    <link href="~/assets/css/style.css" rel="stylesheet" />
+    <!-- Theme style. You can choose a theme from css/themes instead of get all themes -->
+    <link href="~/assets/css/styles/all-themes.css" rel="stylesheet" />
+    <link href="~/pe/jalalidatepicker.min.css" rel="stylesheet" />
+    @RenderSection("Style", false)
+
+</head>
+<body class="rtl h-100 w-100 card">
+
+
+
+
+    @RenderBody()
+
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/pe/jalalidatepicker.min.js"></script>
+    <!-- Plugins Js -->
+    <script src="~/assets/js/app.min.js"></script>
+    <script src="~/assets/js/chart.min.js"></script>
+    <!-- Custom Js -->
+    <script src="~/assets/js/admin.js"></script>
+    <script src="~/assets/js/bundles/apexcharts/apexcharts.min.js"></script>
+    <script src="~/assets/js/pages/index.js"></script>
+    <script src="~/js/SweetAlert.js"></script>
+    @if (ViewBag.SuccessMessage != null)
+    {
+
+        <script>
+            let message = "@ViewBag.SuccessMessage";
+            let Return= "@ViewBag.Return";
+            swal("انجام شد", message, "success")
+                .then(() => {
+                    if (Return == "True")
+                    {
+                        window.history.go(-2);
+                    }
+                });
+
+        </script>
+    }
+    @if (ViewBag.errorMessage != null)
+    {
+        <script>
+            let message = "@ViewBag.errorMessage";
+                swal("خطا!", message, "error");
+        </script>
+    }
+
+    <script>
+
+        $(document).keypress(
+            function (event) {
+                if (event.which == '13') {
+                    event.preventDefault();
+                }
+            });
+    </script>
+    <script>
+        var inputs = document.querySelectorAll("input");
+        var inputNumber = document.querySelectorAll("input[type='number']");
+        for (let i = 0; i < inputs.length; i++) {
+            inputs[i].autocomplete = "off";
+        }
+        for (let i = 0; i < inputNumber.length; i++) {
+            let BTag = inputNumber[i].parentElement.parentElement.parentElement.querySelector("b");
+            if (BTag.querySelector("span") == undefined) {
+                BTag.innerHTML += "<span class='pull-right'></span>";
+            }
+            let span = BTag.querySelector("span");
+            span.innerHTML = parseInt(inputNumber[i].value).toLocaleString('en-US', { minimumFractionDigits: 0 });
+
+            inputNumber[i].addEventListener("keyup", function (e) {
+                let BTag = e.target.parentElement.parentElement.parentElement.querySelector("b");
+                if (BTag.querySelector("span") == undefined) {
+                    BTag.innerHTML += "<span class='pull-right'></span>";
+                }
+                let span = BTag.querySelector("span");
+                span.innerHTML = parseInt(e.target.value).toLocaleString('en-US', { minimumFractionDigits: 0 });
+            });
+        }
+        setTimeout(function () {
+            console.clear();
+            console.log("mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmazzfmmmmmmmmmfzfmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm                                                                                                                         mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmnnnnfmmmmmmmznnnzmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm                                                                                                                         mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmnnnnzmmmmmmmnnnnzmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm                                                                                                                         mmmmmmmmmmmmmmmmmzzzzzffzzzzzmmzzzzzffzzzzzmfznnnzmzzzzzzznnnzzzzzzzzmzzzzzfmmmmmmazzzzzzzzzzzzzzzffffzzfffmmmmmfzzzzfm                                                                                                                         mmmmmmmmmmmmmmmmmnrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrarrrrrrrrrrrrrrrrrrmrrrrrzmmmmmmfrrrrrrrrrrrrrrrrrnnrrrrrmmmmmnrrrrnm                                                                                                                         mmmmmmmmmmmmmmmmmnrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrarrnnnnnnnnnnnnnnrrmrrrrrzmmmmmmfrrnnnnnnnnnnnnnrrnnrrrrrmmmmmnrrrrnm                                                                                                                         mfzzzzzammmffmmmmnrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrarnmmmmmmmmmmmmmmnrmrrrrrzmmmmmmfrnmmmmmmmmmmmmmnrnnrrrrrmfffmnrrrrnm                                                                                                                         mfrrrrrfmmznnnmmmnrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrarnmmmfnfmmmmmmmmnrmrrrrrzmmmmmmfrnmmmzzmmmmmmmmnrnnrrrrrznnnfnrrrrnm                                                                                                                         mfrrrrrfmfnnnnfmmnrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrarnmmmzrrnfmmmmmmnrmrrrrrzmmmmmmfrnmmmnrrzmmmmmmnrnnrrrrrnnnnznrrrrnm                                                                                                                         mfrrrrrfmmznnnmmmnrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrarnmmmzrrrrzmmmmmnrmrrrrrzmmmmmmfrnmmmnrrrnfmmmmnrnnrrrrrfnnnfnrrrrnm                                                                                                                         mfrrrrrfmmmmmmmmmnrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrarnmmmzrrrrrnzmmmnrmrrrrrzmmmmmmfrnmmmnrrrrrnammnrnnrrrrnmmmmmnrrrrnm                                                                                                                         mfrrrrrfffffffffzrrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrzrnmmmzrnnrfffmmmnrmrrrrrzmmfzzzzrnmmmnrnnrzzfmmnrnnrrrrrzzzzzrrrrrnm                                                                                                                         mfrrrrrrrrrrrrrrrrrrrrnzrrrrrmmrrrrrznrrrrnmzrrrrrrrrzzznnznrrzzzzznrmrrrrrzmmnrrrrrrzzznnzzrnzzzzrrnnrrrrrrrrrrrrrrrnm                                                                                                                         mfrrrrrrrrrrrrrrrrrrrrfzrrrrnmmrrrrrznrrrrnmzrrrrrrrrrrrrrrrrrrrrrrrrmrrrrrfmmnrrrrrrrrrrrrrrrrrrrrrznrrrrrrrrrrrrrrrzm                                                                                                                         mfrrrrrrrrrrrrrrrrrrnfmzrrnnfmmrrrrrznrrnzmmzrrrrrrrrrrrrrrrrrrrrrrnzmrrrnzmmmnrrrrrrrrrrrrrrrrrrrrnfnrrrrrrrrrrrrrrnmm                                                                                                                         mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmrrrrrzmmmmmmmzrrrrrmmmmmmmmmmmmmmmmmmmmmmmmmmmmnrrrrmmmmmmmmmmmmmmmmmmnrrrrnmmmmmmmmmmmm                                                                                                                         mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmrrrrrzmmmmmmmzrrrrrmmmmmmmmmmmmmmmmmmmmmmmmmmmmzrrrrmmmmmmmmmmmmmmmmmmnrrrrnmmmmmmmmmmmm                                                                                                                         mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmrrrrrzmmmmmmmzrrrrnmmmmmmmmmmmmmmmmmmmmmmmmmmmmzrrrrmmmmmmmmmmmmmmmmmmnrrrrnmmmmmmmmmmmm                                                                                                                         mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmrrrrnmmmmmmmmzrrrrzmmmmmmmmmmmmmmmmmmmmmmmmmmmmzrrrnmmmmmmmmmmmmmmmmmmnrrrrzmmmmmmmmmmmm                                                                                                                         mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmfffmmmmmmmmmmaffmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmfzzfmmmmmmmmmmmmmmmmmmmfzzfmmmmmmmmmmmmmm");
+        }, 3000);
+    </script>
+    <script>
+        document.getElementById("Modalbtn").addEventListener("click",
+            function () {
+                setTimeout(function () {
+                    if (document.querySelector("div.modal-backdrop")) {
+
+                        document.querySelector("div.modal-backdrop").remove();
+                    }
+                }, 100)
+            });
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+    @RenderSection("Scripts", false)
+</body>
+</html>

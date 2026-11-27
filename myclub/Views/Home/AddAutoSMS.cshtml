@@ -1,0 +1,211 @@
+﻿@model AutoSMSViewModel
+@{
+    ViewBag.Title = "افزودن پیامک خودکار";
+    string SMSItems = _service.GetSMSItemsString();
+}
+@inject AdminService _service
+<div class="alert alert-info">
+    به دلیل قوانین از ارائه خدمات پیامکی معذوریم. برای ارسال پیامک از قسمت پنل اختصاصی پیامک اقدام به افزودن پنل اختصاصی نمایید. همچنین جهت محاسبه پیامک های قبلی به پشتیبانی تیکت بزنید.
+
+</div>
+<style>
+    .label-info {
+        cursor: pointer;
+    }
+</style>
+<form method="post">
+    <div class="row">
+
+        <div class="col-md-6">
+            <label asp-for="tbl_AutoSMS.Title"></label>
+            <div class="form-group">
+                <div class="form-line">
+
+                    <input class="form-control" asp-for="tbl_AutoSMS.Title" />
+
+                    <span asp-validation-for="tbl_AutoSMS.Title" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 hide-on-small-only">
+
+        </div>
+        <div class="col-md-6">
+            <label class="checkbox mb-3" asp-for="tbl_AutoSMS.AddCustomerTxt">
+
+            </label>
+            <br />
+            <p class="pull-right ml-1">0</p>
+            <span class="label label-info mb-1" code="[(Name)]">نام</span>
+            <span class="label label-info mb-1" code="[(Family)]">نام خانوادگی</span>
+            <span class="label label-info mb-1" code="[(Code)]">کد کاربری</span>
+            @Html.Raw(SMSItems)
+            <textarea class="form-control" asp-for="tbl_AutoSMS.AddCustomerTxt" style="height: 110px;" placeholder="متن ارسالی پیامک در زمان ثبت مشتری"></textarea>
+            <span asp-validation-for="tbl_AutoSMS.AddCustomerTxt" class="text-danger"></span>
+
+        </div>
+        <div class="col-md-6">
+            <label class="checkbox mb-3" asp-for="tbl_AutoSMS.BuyCashTxt">
+            </label>
+
+            <br />
+
+            <p class="pull-right ml-1">0</p>
+            <span class="label label-info mb-1" code="[(Name)]">نام مشتری</span>
+            <span class="label label-info mb-1" code="[(Family)]">نام خانوادگی مشتری</span>
+            <span class="label label-info mb-1" code="[(Price)]">مبلغ خرید</span>
+            <span class="label label-info mb-1" code="[(SaveToCard)]">مبلغ ذخیره در کارت</span>
+            <span class="label label-info mb-1" code="[(UserCredit)]">موجودی کاربر</span>
+            <span class="label label-info mb-1" code="[(InvoiceNumber)]">شماره فاکتور</span>
+            @Html.Raw(SMSItems)
+            <textarea asp-for="tbl_AutoSMS.BuyCashTxt" class="form-control" style="height: 110px;" placeholder="متن ارسالی پیامک در زمان خرید نقدی"></textarea>
+            <span asp-validation-for="tbl_AutoSMS.BuyCashTxt" class="text-danger"></span>
+
+        </div>
+        <div class="col-md-6">
+            <br />
+            <br />
+
+            <label class="checkbox mb-3" asp-for="tbl_AutoSMS.BuyCardTxt">
+
+            </label>
+
+            <br />
+            <p class="pull-right ml-1">0</p>
+            <span class="label label-info mb-1" code="[(Name)]">نام مشتری</span>
+            <span class="label label-info mb-1" code="[(Family)]">نام خانوادگی مشتری</span>
+            <span class="label label-info mb-1" code="[(Price)]">مبلغ خرید</span>
+            <span class="label label-info mb-1" code="[(UserCredit)]">موجودی کاربر</span>
+            <span class="label label-info mb-1" code="[(InvoiceNumber)]">شماره فاکتور</span>
+            @Html.Raw(SMSItems)
+            <textarea asp-for="tbl_AutoSMS.BuyCardTxt" class="form-control" style="height: 110px;" placeholder="متن ارسالی پیامک در زمان خرید با کارت"></textarea>
+            <span asp-validation-for="tbl_AutoSMS.BuyCardTxt" class="text-danger"></span>
+
+        </div>
+        <div class="col-md-6">
+            <br />
+            <br />
+
+            <label class="checkbox mb-3" asp-for="tbl_AutoSMS.BirthDayTxt">
+            </label>
+
+            <br />
+            <p class="pull-right ml-1">0</p>
+            <span class="label label-info mb-1" code="[(Name)]">نام مشتری</span>
+            <span class="label label-info mb-1" code="[(Family)]">نام خانوادگی مشتری</span>
+            <span class="label label-info mb-1" code="[(Birth)]">تاریخ تولد</span>
+            @Html.Raw(SMSItems)
+            <textarea asp-for="tbl_AutoSMS.BirthDayTxt" class="form-control" style="height: 110px;" placeholder="متن ارسالی پیامک تبریک تولد"></textarea>
+            <span asp-validation-for="tbl_AutoSMS.BirthDayTxt" class="text-danger"></span>
+
+            <br />
+        </div>
+
+
+        <div class="col-md-12">
+            <input type="submit" class="btn btn-success" value="ذخیره" />
+            <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+        </div>
+
+        @if (Model.AutoSMSList?.Count() > 0)
+        {
+            <div class="col-md-6 hide-on-small-only">
+
+            </div>
+            <br />
+            <br />
+            <div class="col-md-6" style="max-height:600px;overflow-y:scroll;">
+                <h4>پیامک های یادآوری</h4>
+                <table class="table table-borderless">
+                    <thead>
+                        <tr>
+                            <th>عنوان</th>
+                            <th>حذف/ویرایش</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @foreach (var Item in Model.AutoSMSList)
+                        {
+                            <tr>
+
+                                <td>@Item.Title</td>
+                                <td>
+                                    <a class="btn btn-primary" asp-action="EditAutoSMS" asp-controller="Home" asp-route-Id="@Item.ID">ویرایش</a>
+                                    <a class="btn btn-danger btndelete" id="@Item.ID">حذف</a>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+</form>
+@section Scripts
+{
+
+    <script>
+        var btn = document.querySelectorAll(".btndelete");
+        for (var i = 0; i < btn.length; i++) {
+            btn[i].addEventListener("click", function (e) {
+                if (confirm("آیا میخواهید این پیامک خودکار حذف شود؟")) {
+                    let tr = e.target.parentElement.parentElement;
+                    let ID = e.target.id;
+                    tr.remove();
+                    $.ajax({
+                        url: "/Home/DeleteAutoSMSAjax",
+                        data: { Id: ID },
+                        type: "Post",
+                        datatype: "Json",
+                        success: function (result) {
+                            if (!result) {
+                                alert("در حذف پیامک خودکار مشکلی پیش آمد");
+                            }
+
+                        },
+                        error: function () {
+                            console.log("error");
+                        }
+                    })
+
+                }
+            });
+
+
+        }
+    </script>
+
+    <script>
+
+    var VariableSpan = document.querySelectorAll(".label-info");
+    for (let i = 0; i < VariableSpan.length; i++) {
+        VariableSpan[i].addEventListener("click", function (e) {
+
+            let textarea = e.target.parentElement.querySelector("textarea");
+            let Position = textarea.selectionStart;
+            textarea.value = textarea.value.substring(0, Position) + " " + e.target.getAttribute("code") + " " + textarea.value.substring(Position, textarea.value.length);
+            Compotation(textarea);
+
+        });
+    }
+    var textareas = document.querySelectorAll("textarea");
+    for (let i = 0; i < textareas.length; i++) {
+        Compotation(textareas[i]);
+        textareas[i].addEventListener("change", function (e) {
+            Compotation(e.target);
+        });
+        textareas[i].addEventListener("keyup", function (e) {
+            Compotation(e.target);
+        });
+    }
+    function Compotation(textarea) {
+        textarea.parentElement.querySelector("p").innerHTML = Math.ceil(textarea.value.length / 50);
+    }
+    </script>
+ 
+
+
+}

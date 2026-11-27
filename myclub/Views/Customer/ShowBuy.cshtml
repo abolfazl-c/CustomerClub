@@ -1,0 +1,103 @@
+﻿@model List<tbl_Buy>
+@{
+    ViewData["Title"] = "مشاهده خرید ها";
+    Layout = "_CustomerLayout";
+
+}
+@inject PersianCalendar pe
+<br />
+<h1>خرید های انجام شده</h1>
+<br />
+<br />
+<div class="row">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>تاریخ</th>
+                    <th>مبلغ خرید</th>
+                    <th>ذخیره در کارت</th>
+                    <th>مبلغ پرداختی</th>
+                    <th>استفاده اعتبار</th>
+                    <th></th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var Item in Model)
+                {
+                    <tr>
+
+                        <td>@pe.GetYear(DateTime.Parse(Item.Date))/@pe.GetMonth(DateTime.Parse(Item.Date))/@pe.GetDayOfMonth(DateTime.Parse(Item.Date))</td>
+                        <td>@Item.Cash.ToString("n0")</td>
+                        <td>
+                            @if (Item.UseCredit)
+                            {
+                                <p>0</p>
+                            }
+                            else
+                            {
+                                @((Item.Cash - Item.ReceivedCash).ToString("n0"))
+                            }
+                        </td>
+                        <td>
+                            @if (Item.UseCredit)
+                            {
+                                @Item.ReceivedCash.ToString("n0")
+                            }
+                            else
+                            {
+                                @Item.Cash.ToString("n0")
+                            }
+                        </td>
+
+                        @if (Item.UseCredit)
+                        {
+                            <td>بله</td>
+
+                        }
+                        else
+                        {
+                            <td>خیر</td>
+
+                        }
+                        <td>
+                            @if (Item.tbl_ProductToBuy.Count > 0)
+                            {
+                                <a class="btn btn-success" asp-controller="Customer" asp-action="DetailBuy" asp-route-Id="@Item.CashID">مشاهده محصولات</a>
+                            }
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+    @if (Convert.ToInt32(ViewBag.PageCount) > 1)
+    {
+       <ul class="pagination">
+
+                @if (ViewBag.PageNow > 1)
+                {
+                    <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="ShowBuy" asp-route-Page="1">«</a></li>
+                    <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="ShowBuy" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+                    <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="ShowBuy" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+                }
+
+                <li class="page-item active"><a class="page-link" asp-controller="Customer" asp-action="ShowBuy" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</a></li>
+
+                @if (ViewBag.PageNow < ViewBag.PageCount)
+                {
+                    <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="ShowBuy" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+                    <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="ShowBuy" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+                    <li class="page-item"><a class="page-link" asp-controller="Customer" asp-action="ShowBuy" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+                }
+
+
+            </ul>
+    }
+</div>

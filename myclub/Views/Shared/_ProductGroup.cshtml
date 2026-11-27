@@ -1,0 +1,45 @@
+﻿@model List<tbl_ProductGroup>
+
+<div class="responsive-table">
+    <table class="table table-borderless">
+        <thead>
+            <tr>
+                <th>نام</th>
+                <th>تخفیف</th>
+                <th>تخفیف تا تاریخ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Item in Model)
+            {
+                <tr>
+                    <td>@Item.Name</td>
+                    <td>@Item.PercentOff</td>
+                    <td>@Item.Date</td>
+                    <td>
+                        <a class="btn btn-primary" asp-action="EditProductGroup" asp-controller="Home" asp-route-Id="@Item.ProductGroupID">ویرایش</a>
+                        <a class="btn btn-danger btndelete" id="@Item.ProductGroupID">حذف</a>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++)
+    {
+        btn[i].addEventListener("click", function (e)
+        {
+            if (confirm("آیا میخواهید این گروه حذف شود؟")) {
+                window.location.pathname = "Home/DeleteProductGroup/" + e.target.id;
+
+            }
+        });
+
+
+    }
+
+</script>

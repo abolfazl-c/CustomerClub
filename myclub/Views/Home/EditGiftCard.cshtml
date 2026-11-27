@@ -1,0 +1,115 @@
+﻿@model AddGiftCardViewModel
+@{
+    ViewData["Title"] = "ویرایش کارت هدیه";
+}
+<form method="post">
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+                    <b>نام</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Name" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Name"></span>
+
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>نام خانوادگی</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Family" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Family"></span>
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-3">
+
+
+                    <b>کد کارت</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="Code" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Code"></span>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div class="col-md-3">
+                    <b>مبلغ</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Price" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Price"></span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>اعتبار تا تاریخ</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="ExpiryDate" class="form-control" data-jdp />
+                            <span class="text-danger" asp-validation-for="ExpiryDate"></span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <input type="submit" class="btn btn-success" value="ذخیره" />
+                    <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+</form>
+
+@section Scripts
+{
+    <script>
+        jalaliDatepicker.startWatch();
+    </script>
+}

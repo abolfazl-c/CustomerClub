@@ -1,0 +1,47 @@
+﻿@model IEnumerable<tbl_Cashier>
+
+<table class="table table-borderless">
+    <thead>
+        <tr>
+            <th>نام</th>
+            <th>نام خانوادگی</th>
+            <th>نام کاربری</th>
+            <th>سمت</th>
+            <th>عملیات</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Item in Model)
+        {
+        <tr>
+            <td>@Item.Name</td>
+            <td>@Item.Family</td>
+            <td>@Item.UserName</td>
+            <td>@Item.Position</td>
+            <td>
+                <a class="btn btn-primary" asp-action="EditCashier" asp-controller="Home" asp-route-Id="@Item.CashierID">ویرایش</a>
+                <a class="btn btn-danger btndelete" id="@Item.CashierID">حذف</a>
+            </td>
+
+        </tr>
+        }
+    </tbody>
+</table>
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++)
+    {
+        btn[i].addEventListener("click", function (e)
+        {
+            if (confirm("آیا میخواهید این همکار حذف شود؟")) {
+                window.location.pathname = "Home/DeleteCashier/" + e.target.id;
+
+            }
+        });
+
+
+    }
+
+</script>

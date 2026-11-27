@@ -1,0 +1,185 @@
+﻿@model AddCustomerGroupViewModel
+@{
+    ViewData["Title"] = "ویرایش گروه مشتریان";
+
+}
+<a class="btn btn-primary waves-effect btndelete" id="@Model.Id">حذف گروه</a>
+<form method="post">
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+                    <b>نام گروه*</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+
+                            <input asp-for="Name" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Name"></span>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-4">
+
+
+                    <b>درصد خرید*</b>
+                    <div class="input-group">
+
+                        <div class="form-line mt-3">
+                            <input asp-for="BuyPercent" class="form-control" />
+                            <span class="text-danger" asp-validation-for="BuyPercent"></span>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div class="col-md-4">
+                    <b>درصد زیر مجموع</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <input asp-for="SubPercent" class="form-control" />
+                            <span class="text-danger" asp-validation-for="SubPercent"></span>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <b>سقف خرید در روز</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <input asp-for="MaxBuyDey" class="form-control" />
+                            <span class="text-danger" asp-validation-for="MaxBuyDey"></span>
+
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>مبلغ خرید برای ارتقا</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <input asp-for="PriceToUpgrade" class="form-control" />
+                            <span class="text-danger" asp-validation-for="PriceToUpgrade"></span>
+
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <b>سیکل محاسبه / روز</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <input asp-for="Cycle" class="form-control" type="number" />
+                            <span class="text-danger" asp-validation-for="Cycle"></span>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>ارتقا به گروه</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <select asp-for="UpgradeGroup" class="form-control">
+                                <option></option>
+                                @foreach (var Item in Model.ListCustomerGroup)
+                                {
+                                    <option>@Item.Name</option>
+                                }
+                            </select>
+
+                            <span class="text-danger" asp-validation-for="UpgradeGroup"></span>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="AutoSMS"></label>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line mt-3">
+
+                            <select asp-for="AutoSMS" class="form-control">
+                                <option value="0">استفاده از پیامک خودکار عمومی</option>
+                                @foreach (var Item in Model.AutoSMSList)
+                                {
+                                    <option value="@Item.ID">@Item.Title</option>
+                                }
+                            </select>
+
+                            <span class="text-danger" asp-validation-for="AutoSMS"></span>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <input type="submit" class="btn btn-success" value="ذخیره" />
+                    <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+
+</form>
+
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++) {
+        btn[i].addEventListener("click", function (e) {
+            if (confirm("آیا میخواهید این گروه حذف شود؟")) {
+                window.location.pathname = "Home/DeleteCustomerGroup/" + e.target.id;
+
+            }
+        });
+
+
+    }
+
+</script>
+

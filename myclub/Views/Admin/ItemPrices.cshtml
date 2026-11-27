@@ -1,0 +1,48 @@
+﻿@model tbl_price
+
+@{
+    ViewData["Title"] = "ItemPrices";
+    Layout = "_AdminLayout";
+}
+
+<h1>ItemPrices</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="ItemPrices">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID" />
+            <div class="form-group">
+                <label asp-for="CustomerPrice" class="control-label"></label>
+                <input asp-for="CustomerPrice" class="form-control" />
+                <span asp-validation-for="CustomerPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CashierPrice" class="control-label"></label>
+                <input asp-for="CashierPrice" class="form-control" />
+                <span asp-validation-for="CashierPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SMSPrice" class="control-label"></label>
+                <input asp-for="SMSPrice" class="form-control" />
+                <span asp-validation-for="SMSPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MonthPrice" class="control-label"></label>
+                <input asp-for="MonthPrice" class="form-control" />
+                <span asp-validation-for="MonthPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PeriodicPayment" class="control-label"></label>
+                <input asp-for="PeriodicPayment" class="form-control" />
+                <span asp-validation-for="PeriodicPayment" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+

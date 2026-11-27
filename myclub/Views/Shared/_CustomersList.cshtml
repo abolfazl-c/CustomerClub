@@ -1,0 +1,51 @@
+﻿@model IEnumerable<tbl_Customer>
+@using System.Globalization
+@inject PersianCalendar pe
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>نام</th>
+                <th>نام خانوادگی</th>
+                <th>اعتبار</th>
+                <th>کد کاربری</th>
+                <th>تاریخ ثبت</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Item in Model)
+            {
+                <tr>
+                    <td>@Item.Name</td>
+                    <td>@Item.Family</td>
+                    <td>@Item.Price.ToString("n0")</td>
+                    <td>@Item.Code</td>
+
+                    <td>@pe.GetHour(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.Date)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.Date)).ToString("00") @pe.GetYear(Convert.ToDateTime(Item.Date))/@pe.GetMonth(Convert.ToDateTime(Item.Date))/@pe.GetDayOfMonth(Convert.ToDateTime(Item.Date))</td>
+                    <td>
+                        <a class="btn btn-primary" asp-action="EditCustomer" asp-controller="Home" asp-route-Id="@Item.CustomerID">ویرایش</a>
+                        <a class="btn btn-danger btndelete" id="@Item.CustomerID">حذف</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++)
+    {
+        btn[i].addEventListener("click", function (e)
+        {
+            if (confirm("آیا میخواهید این مشتری حذف شود؟")) {
+                window.location.pathname = "Home/DeleteCustomer/" + e.target.id;
+
+            }
+        });
+
+
+    }
+
+</script>

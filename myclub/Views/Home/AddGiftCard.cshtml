@@ -1,0 +1,194 @@
+﻿@model AddGiftCardViewModel
+@{
+    ViewData["Title"] = "افزودن کارت هدیه";
+}
+<form method="post">
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+                    <b>نام</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Name" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Name"></span>
+
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>نام خانوادگی</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Family" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Family"></span>
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-3">
+
+
+                    <b>کد کارت</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+                            <input asp-for="Code" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Code"></span>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <div class="col-md-3">
+                    <b>مبلغ</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="Price" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Price"></span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <b>اعتبار تا تاریخ</b>
+                    <div class="input-group">
+                        <span class="input-group-addon">
+
+                        </span>
+                        <div class="form-line">
+
+                            <input asp-for="ExpiryDate" class="form-control" data-jdp />
+                            <span class="text-danger" asp-validation-for="ExpiryDate"></span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <input type="submit" class="btn btn-success" value="ذخیره" />
+                    <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+</form>
+<br />
+<br />
+@if (Model.tbl_Customer?.Count() > 0)
+{
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>نام</th>
+                    <th>نام خانوادگی</th>
+                    <th>کد کارت</th>
+                    <th>مبلغ</th>
+                    <th>اعتبار تا تاریخ</th>
+                    <th></th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var Item in Model.tbl_Customer)
+                {
+                    <tr>
+                        <td>@Item.Name</td>
+                        <td>
+                            @Item.Family
+                        </td>
+                        <td>@Item.Code</td>
+                        <td>@Item.Price.ToString("n0")</td>
+                        <td>@Item.ExpiryDate</td>
+                        <td>
+                            <a class="btn btn-primary" asp-action="EditGiftCard" asp-controller="Home" asp-route-Id="@Item.CustomerID">ویرایش</a>
+                            <a class="btn btn-danger btndelete" id="@Item.CustomerID">حذف</a>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (ViewBag.PageCount > 1)
+{
+    <ul class="pagination">
+
+        @if (ViewBag.PageNow > 1)
+        {
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="AddGiftCard" asp-route-Page="1">«</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="AddGiftCard" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">❮</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="AddGiftCard" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)-1)">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+        }
+
+        <li class="page-item active"><a class="page-link" asp-controller="Home" asp-action="AddGiftCard" asp-route-Page="@ViewBag.PageNow">@ViewBag.PageNow</a></li>
+
+        @if (ViewBag.PageNow < ViewBag.PageCount)
+        {
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="AddGiftCard" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="AddGiftCard" asp-route-Page="@(Convert.ToInt32(ViewBag.PageNow)+1)">❯</a></li>
+            <li class="page-item"><a class="page-link" asp-controller="Home" asp-action="AddGiftCard" asp-route-Page="@ViewBag.PageCount">»</a></li>
+
+
+        }
+
+
+    </ul>
+}
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++) {
+        btn[i].addEventListener("click", function (e) {
+            if (confirm("آیا میخواهید این کارت هدیه حذف شود؟")) {
+                window.location.pathname = "Home/DeleteGiftCard/" + e.target.id;
+
+            }
+        });
+
+
+    }
+
+</script>
+@section Scripts
+{
+    <script>
+        jalaliDatepicker.startWatch();
+    </script>
+}

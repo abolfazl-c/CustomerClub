@@ -1,0 +1,234 @@
+﻿@model List<tbl_admin>
+@{
+    ViewData["Title"] = "داشبورد";
+    Layout = "_AdminLayout";
+}
+@using Microsoft.AspNetCore.Http.Extensions
+
+<div class="row">
+    <div class="col-lg-6">
+        <a asp-action="AddAdminCustomer">
+            <div class="info-box7 l-bg-red order-info-box7">
+                <div class="info-box7-block">
+                    <h4 class="m-b-20">افزودن مشتری جدید</h4>
+                    <h2 class="text-right"><i class="material-icons pull-left">person_outline</i></h2>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-6">
+        <a asp-action="ShowSMSSent">
+            <div class="info-box7 l-bg-red order-info-box7">
+                <div class="info-box7-block">
+                    <h4 class="m-b-20">مشاهده پیامک های ارسالی</h4>
+                    <h2 class="text-right"><i class="material-icons pull-left">person_outline</i></h2>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-6">
+        <a asp-action="SendNotificationsToAll">
+            <div class="info-box7 l-bg-orange order-info-box7">
+                <div class="info-box7-block">
+                    <h4 class="m-b-20">ارسال اعلان به همه</h4>
+                    <h2 class="text-right"><i class="material-icons pull-left">person_outline</i></h2>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-6">
+        <a asp-action="ShowNotificationsSent">
+            <div class="info-box7 l-bg-green order-info-box7">
+                <div class="info-box7-block">
+                    <h4 class="m-b-20">مشاهده اعلانات ارسالی</h4>
+                    <h2 class="text-right"><i class="material-icons pull-left">person_outline</i></h2>
+                    <br />
+                    <br />
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+<form method="get">
+    <div class="row clearfix">
+        <div class="col-md-2">
+
+
+            <b>نام یا نام خانوادگی</b>
+            <div class="input-group">
+                <div class="form-line">
+                    <input class="form-control" name="Name" value="@ViewBag.Name" />
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+
+
+            <b>نام کاربری</b>
+            <div class="input-group">
+                <div class="form-line">
+                    <input class="form-control" name="UserName" value="@ViewBag.UserName" />
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+
+
+            <b>نام فروشگاه</b>
+            <div class="input-group">
+                <div class="form-line">
+                    <input class="form-control" name="ShopName" value="@ViewBag.ShopName" />
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+
+
+            <b>شماره موبایل</b>
+            <div class="input-group">
+                <div class="form-line">
+                    <input class="form-control" name="Mobile" value="@ViewBag.Mobile" />
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+
+
+            <b>وضعیت حساب</b>
+            <div class="input-group">
+                <div class="form-line">
+                    <select name="AccountStatus" class="form-control">
+
+                        <option value="0">همه</option>
+                        <option value="1">دمو</option>
+                        <option value="2">اصلی</option>
+
+                    </select>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-md-9 mb-5">
+
+
+            <input type="submit" value="پیدا کردن" class="btn btn-info">
+        </div>
+    </div>
+    <input name="Page" value="1" type="hidden"/>
+</form>
+<form asp-action="SendNotificationsToAdmins">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th></th>
+                <th>نام</th>
+                <th>نام فروشگاه</th>
+                <th>نام کاربری</th>
+                <th>تا تاریخ</th>
+                <th>مشتری</th>
+                <th>صندوقدار</th>
+                <th>SMS</th>
+                <th>وضعیت حساب</th>
+                <th></th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+
+
+
+            @foreach (var Item in Model)
+            {
+                <tr>
+                    <td>
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input type="checkbox" value="@Item.AdminID" name="Admins" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            </span>
+                        </label>
+                    </td>
+                    <td>@(Item.Name +" "+ Item.Family)</td>
+                    <td>@Item.ShopName</td>
+                    <td>@Item.UserName</td>
+                    <td>@Item.Date</td>
+                    <td>@Item.CustomerLimit</td>
+                    <td>@Item.CashierLimit</td>
+                    <td>@Item.SMSLimit</td>
+                    @if (Item.IsActive)
+                    {
+                        <td>فعال</td>
+                        <td>
+                            <a class="btn btn-primary" asp-action="EditAdminCustomer" asp-controller="Admin" asp-route-Id="@Item.AdminID">ویرایش</a>
+                            <a class="btn btn-danger" asp-action="ActiveAdminCustomer" asp-route-Id="@Item.AdminID">غیر فعال کردن</a>
+                            <a class="btn btn-warning waves-effect" asp-action="LoginToAccount" asp-route-Id="@Item.AdminID">ورود</a>
+                        </td>
+                    }
+                    else
+                    {
+                        <td>غیر فعال</td>
+                        <td>
+                            <a class="btn btn-primary" asp-action="EditAdminCustomer" asp-controller="Admin" asp-route-Id="@Item.AdminID">ویرایش</a>
+                            <a class="btn btn-success" asp-action="ActiveAdminCustomer" asp-route-Id="@Item.AdminID">فعال کردن</a>
+                            <a class="btn btn-warning waves-effect" asp-action="LoginToAccount" asp-route-Id="@Item.AdminID">ورود</a>
+
+                        </td>
+                    }
+
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
+    <input type="submit" class="btn btn-warning" value="ارسال اعلان" />
+
+</form>
+@if (ViewBag.PageCount > 1)
+{
+    <ul class="pagination">
+
+        @if (ViewBag.PageNow > 1)
+        {
+            <li class="page-item"><a class="page-link" page="1" href="#">«</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)-1)" href="#">❮</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)-1)" href="#">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+        }
+
+        <li class="page-item active"><button class="page-link" page="@ViewBag.PageNow">@ViewBag.PageNow</button></li>
+
+        @if (ViewBag.PageNow < ViewBag.PageCount)
+        {
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)+1)" href="#">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)+1)" href="#">❯</a></li>
+            <li class="page-item"><a class="page-link" page="@ViewBag.PageCount" href="#">»</a></li>
+
+
+        }
+
+
+    </ul>
+}
+<script>
+    document.querySelector("select[name='AccountStatus']").value = "@ViewBag.AccountStatus";
+    var Paging=document.querySelectorAll("a[class='page-link']");
+    for(var i=0;i<Paging.length;i++)
+    {
+        Paging[i].addEventListener("click",function(e){
+            document.querySelector("input[name='Page']").value=e.target.getAttribute("page");
+            document.querySelector("input[name='Page']").parentElement.submit();
+        });
+    }
+</script>

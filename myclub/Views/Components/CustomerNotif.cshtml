@@ -1,0 +1,188 @@
+﻿@model NotificationComponentViewModel
+
+@functions{
+
+    string calculatDate(DateTime value)
+    {
+        DateTime dtNow = DateTime.Now;
+
+        TimeSpan dt = (dtNow - value);
+
+
+        string Text = "";
+        if (dt.Days > 365)
+        {
+            Text += Convert.ToInt32(dt.Days / 365) + "سال قبل";
+        }
+        else if (dt.Days > 30)
+        {
+            Text += dt.Days / 30 + "ماه قبل";
+        }
+        else if (dt.Days > 0)
+        {
+            Text += dt.Days + "روز قبل";
+        }
+        else if (dt.Hours > 0)
+        {
+            Text += dt.Hours + "ساعت قبل";
+        }
+        else if (dt.Minutes > 0)
+        {
+            Text += dt.Minutes + "دقیقه قبل";
+        }
+        else
+        {
+            return "همین الان";
+        }
+        return Text;
+    }
+    string PrintText(string Text,bool isGroup)
+    {
+        if (isGroup)
+        {
+            Text = Text.Replace("[(GroupName)]", (Model.Customer.CustomerGroup_FK != null) ? Model.Customer.tbl_CustomerGroup.Name : "")
+                   .Replace("[(CustomerName)]", Model.Customer.Name)
+                   .Replace("[(CustomerFamily)]", Model.Customer.Family).Trim();
+        }
+        else
+        {
+            Text = Text.Replace("[(Name)]", Model.Customer.Name)
+                   .Replace("[(Family)]", Model.Customer.Family)
+                   .Replace("[(Code)]", Model.Customer.Code)
+                   .Replace("[(Credit)]", Model.Customer.Price.ToString("n0"))
+                   .Trim();
+        }
+        if (Text.Length > 200)
+        {
+            return Text.Substring(0, 200) + " ...";
+        }
+        else
+        {
+            return Text;
+        }
+    }
+}
+
+<li class="dropdown" id="NotificationDropDown">
+    <a href="#" onClick="return false;" class="dropdown-toggle" data-toggle="dropdown" role="button">
+        <i class="nav-hdr-btn ti-bell"></i>
+        @if (Model.NewNotif)
+        {
+            <span class="notify"></span>
+            <span class="heartbeat"></span>
+        }
+    </a>
+    <ul class="dropdown-menu pullDown">
+        <li class="header">اعلان ها</li>
+        <li class="body">
+            <ul class="menu">
+
+                @foreach (var Item in Model.tbl_NotificationsToCustomer)
+                {
+
+                    <li>
+
+
+                        <a class="ShowMoreNotification" id="@Item.Id">
+                            <span class="table-img msg-user">
+                                <img src="/assets/images/user.jpg" alt="">
+
+                            </span>
+                            <span class="menu-info">
+                                <span class="menu-title">@Model.Customer.tbl_admin.ShopName</span>
+                                <span class="menu-desc">
+                                    <i class="material-icons">access_time</i> @calculatDate(Item.tbl_Notifications.DateSend)
+                                </span>
+                                <span class="menu-desc">
+                                    @PrintText(Item.tbl_Notifications.Text, Item.tbl_Notifications.IsGroup)
+                                </span>
+                            </span>
+                        </a>
+
+                    </li>
+                }
+
+            </ul>
+        </li>
+    </ul>
+</li>
+<script>
+
+   
+    var TextValue = {};
+</script>
+
+@foreach (var Item in Model.tbl_NotificationsToCustomer)
+{
+        @if (Item.tbl_Notifications.IsGroup)
+        {
+            <script>
+                TextValue[@Item.Id] = "@(Item.tbl_Notifications.Text.Replace("[(GroupName)]", (Model.Customer.CustomerGroup_FK!=null)? Model.Customer.tbl_CustomerGroup.Name:"")
+             .Replace("[(CustomerName)]", Model.Customer.Name)
+             .Replace("[(CustomerFamily)]", Model.Customer.Family).Trim())";
+            </script>
+            
+           
+         }
+         else
+         {
+            <script>
+                TextValue[@Item.Id]="@(Item.tbl_Notifications.Text.Replace("[(Name)]", Model.Customer.Name)
+                .Replace("[(Family)]", Model.Customer.Family)
+                .Replace("[(Code)]", Model.Customer.Code)
+                .Replace("[(Credit)]", Model.Customer.Price.ToString("n0"))
+                .Trim())";
+            </script>
+          
+         }
+        
+    
+
+}
+
+
+<script>
+    var OkAlerts = document.getElementById("OkAlerts");
+    var Notifications = document.querySelectorAll(".ShowMoreNotification");
+    var NotificationDropDown = document.getElementById("NotificationDropDown");
+    for (let i = 0; i < Notifications.length;i++)
+    {
+        Notifications[i].addEventListener("click", function (e)
+        {
+            if (e.target.tagName == "A") {
+                OkAlerts.innerHTML = TextValue[e.target.id];
+                swal(OkAlerts.innerHTML);
+                OkAlerts.innerHTML = "";
+            } else {
+                OkAlerts.innerHTML = TextValue[e.target.parentElement.parentElement.id];
+                swal(OkAlerts.innerHTML);
+                OkAlerts.innerHTML = "";
+            }
+            
+            
+        });
+    }
+    NotificationDropDown.addEventListener("click", function ()
+    {
+        let notify = document.querySelector(".notify");
+        let heartbeat = document.querySelector(".heartbeat");
+        if (notify != undefined)
+        {
+            notify.remove();
+            heartbeat.remove();
+            $.ajax({
+                url: "/Customer/SeeNotification",
+                data: {},
+                type: "Post",
+                datatype: "Json",
+                success: function (result) {
+
+
+                },
+                error: function () {
+                    console.log("error");
+                }
+            })
+        }
+    });
+</script>

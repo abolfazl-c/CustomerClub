@@ -1,0 +1,112 @@
+﻿@model NotificationComponentViewModel
+
+@functions{
+
+    string calculatDate(DateTime value)
+    {
+        DateTime dtNow = DateTime.Now;
+
+        TimeSpan dt = (dtNow - value);
+
+
+        string Text = "";
+        if (dt.Days > 365)
+        {
+            Text += Convert.ToInt32(dt.Days / 365) + "سال قبل";
+        }
+        else if (dt.Days > 30)
+        {
+            Text += dt.Days / 30 + "ماه قبل";
+        }
+        else if (dt.Days > 0)
+        {
+            Text += dt.Days + "روز قبل";
+        }
+        else if (dt.Hours > 0)
+        {
+            Text += dt.Hours + "ساعت قبل";
+        }
+        else if (dt.Minutes > 0)
+        {
+            Text += dt.Minutes + "دقیقه قبل";
+        }
+        else
+        {
+            return "همین الان";
+        }
+        return Text;
+    }
+   
+}
+
+<li class="dropdown" id="NotificationDropDown">
+    <a href="#" onClick="return false;" class="dropdown-toggle" data-toggle="dropdown" role="button">
+        <i class="nav-hdr-btn ti-bell"></i>
+        @if (Model.NewNotif)
+        {
+            <span class="notify"></span>
+            <span class="heartbeat"></span>
+        }
+    </a>
+    <ul class="dropdown-menu pullDown">
+        <li class="header">اعلان ها</li>
+        <li class="body">
+            <ul class="menu">
+
+                @foreach (var Item in Model.tbl_NotificationsToCustomer)
+                {
+
+                    <li>
+
+
+                        <a asp-action="ShowFullNotification" asp-route-Id="@Item.Id">
+                            <span class="table-img msg-user">
+                                <img src="/assets/images/user.jpg" alt="">
+
+                            </span>
+                            <span class="menu-info">
+                                <span class="menu-title">پیام سیستم</span>
+                                <span class="menu-desc">
+                                    <i class="material-icons">access_time</i> @calculatDate(Item.tbl_Notifications.DateSend)
+                                </span>
+                                <span class="menu-desc">
+                                    @Item.tbl_Notifications.Text
+                                </span>
+                            </span>
+                        </a>
+
+                    </li>
+                }
+
+            </ul>
+        </li>
+    </ul>
+</li>
+
+<script>
+   
+    var NotificationDropDown = document.getElementById("NotificationDropDown");
+
+    NotificationDropDown.addEventListener("click", function ()
+    {
+        let notify = document.querySelector(".notify");
+        let heartbeat = document.querySelector(".heartbeat");
+        if (notify != undefined)
+        {
+            notify.remove();
+            heartbeat.remove();
+            $.ajax({
+                url: "/Home/SeeNotification",
+                data: {},
+                type: "Post",
+                datatype: "Json",
+                success: function (result) {
+
+                },
+                error: function () {
+                    console.log("error");
+                }
+            })
+        }
+    });
+</script>

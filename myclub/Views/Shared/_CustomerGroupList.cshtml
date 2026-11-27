@@ -1,0 +1,56 @@
+﻿@model IEnumerable<tbl_CustomerGroup>
+
+<div class="table-responsive">
+    <table class="table table-borderless">
+        <thead>
+            <tr>
+                <th>نام گروه</th>
+                <th>ارتقا به گروه</th>
+                <th>درصد خرید</th>
+                <th>درصد زیرمجموع</th>
+                <th>سقف خرید در روز</th>
+                <th>مبلغ برای ارتقا</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Item in Model)
+            {
+                <tr>
+                    <td>@Item.Name</td>
+                    <td>
+                        @if (Item.UpgradeGroup != null && Model.SingleOrDefault(s => s.Id == Item.UpgradeGroup) != null)
+                        {
+                            @Model.SingleOrDefault(s => s.Id == Item.UpgradeGroup).Name
+                        }
+                    </td>
+                    <td>@Item.BuyPercent</td>
+                    <td>@Item.SubPercent</td>
+                    <td>@Item.MaxBuyDey</td>
+                    <td>@Item.PriceToUpgrade</td>
+                    <td>
+                        <a class="btn btn-primary" asp-action="EditCustomerGroup" asp-controller="Home" asp-route-Id="@Item.Id">ویرایش</a>
+                        <a class="btn btn-danger btndelete" id="@Item.Id">حذف</a>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script>
+
+    var btn = document.querySelectorAll(".btndelete");
+    for (var i = 0; i < btn.length; i++)
+    {
+        btn[i].addEventListener("click", function (e)
+        {
+            if (confirm("آیا میخواهید این گروه حذف شود؟")) {
+                window.location.pathname = "Home/DeleteCustomerGroup/" + e.target.id;
+
+            }
+        });
+
+
+    }
+
+</script>

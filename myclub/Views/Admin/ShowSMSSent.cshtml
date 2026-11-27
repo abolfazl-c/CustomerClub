@@ -1,0 +1,113 @@
+﻿@model List<tbl_SentSMS>
+@{
+    ViewData["Title"] = "مشاهده پیامک های ارسالی";
+    Layout = "_AdminLayout";
+}
+@inject PersianCalendar pe
+@using Microsoft.AspNetCore.Http.Extensions
+<form>
+    <div class="row clearfix">
+        <div class="col-md-4">
+
+
+            <b>نام یا نام خانوادگی ادمین</b>
+            <div class="input-group">
+                <div class="form-line">
+                    <input class="form-control" name="Name" value="@ViewBag.Name" />
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+
+
+            <b>نام کاربری ادمین</b>
+            <div class="input-group">
+                <div class="form-line">
+                    <input class="form-control" name="UserName" value="@ViewBag.UserName" />
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+
+
+            <b>متن پیامک</b>
+            <div class="input-group">
+                <div class="form-line">
+                    <input class="form-control" name="SMSText" value="@ViewBag.SMSText" />
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9 mb-5">
+
+
+            <input type="submit" value="پیدا کردن" class="btn btn-info">
+        </div>
+    </div>
+    <input name="Page" value="@ViewBag.PageNow" type="hidden"/>
+</form>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>نام ادمین</th>
+            <th>نام کاربری ادمین</th>
+            <th>تاریخ</th>
+            <th>ارسال گروهی</th>
+            <th>ارسال خودکار</th>
+            <th>متن پیامک</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Item in Model)
+        {
+            <tr>
+                <td>@Item.tbl_admin.Name @Item.tbl_admin.Family</td>
+                <td>@Item.tbl_admin.UserName</td>
+                <td>@pe.GetHour(Convert.ToDateTime(Item.DateSend)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.DateSend)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.DateSend)).ToString("00") @pe.GetYear(Convert.ToDateTime(Item.DateSend))/@pe.GetMonth(Convert.ToDateTime(Item.DateSend))/@pe.GetDayOfMonth(Convert.ToDateTime(Item.DateSend))</td>
+                <td>@((Item.IsGroup)?"بله":"خیر")</td>
+                <td>@((Item.IsAutomatic)?"بله":"خیر")</td>
+                <td><p>@Item.SMSText</p></td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+@if (ViewBag.PageCount > 1)
+{
+    <ul class="pagination">
+
+        @if (ViewBag.PageNow > 1)
+        {
+            <li class="page-item"><a class="page-link" page="1" href="#">«</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)-1)" href="#">❮</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)-1)" href="#">@(Convert.ToInt32(ViewBag.PageNow)-1)</a></li>
+        }
+
+        <li class="page-item active"><button class="page-link" page="@ViewBag.PageNow">@ViewBag.PageNow</button></li>
+
+        @if (ViewBag.PageNow < ViewBag.PageCount)
+        {
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)+1)" href="#">@(Convert.ToInt32(ViewBag.PageNow)+1)</a></li>
+            <li class="page-item"><a class="page-link" page="@(Convert.ToInt32(ViewBag.PageNow)+1)" href="#">❯</a></li>
+            <li class="page-item"><a class="page-link" page="@ViewBag.PageCount" href="#">»</a></li>
+
+
+        }
+
+
+    </ul>
+}
+<script>
+    var Paging=document.querySelectorAll("a[class='page-link']");
+    for(var i=0;i<Paging.length;i++)
+    {
+        Paging[i].addEventListener("click",function(e){
+            document.querySelector("input[name='Page']").value=e.target.getAttribute("page");
+            document.querySelector("input[name='Page']").parentElement.submit();
+        });
+    }
+</script>

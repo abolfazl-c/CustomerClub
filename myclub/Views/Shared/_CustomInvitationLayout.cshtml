@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewData["Title"]</title>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link href="~/pe/jalalidatepicker.min.css" rel="stylesheet" />
+
+    @RenderSection("Style", false)
+
+</head>
+<body>
+
+
+
+
+    @RenderBody()
+
+
+
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/pe/jalalidatepicker.min.js"></script>
+
+    <script src="~/js/SweetAlert.js"></script>
+    @if (ViewBag.SuccessMessage != null)
+    {
+
+        <script>
+            let message = "@ViewBag.SuccessMessage";
+            let Return= "@ViewBag.Return";
+            swal("انجام شد", message, "success")
+                .then(() => {
+                    if (Return == "True")
+                    {
+                        window.history.go(-2);
+                    }
+                });
+
+        </script>
+    }
+    @if (ViewBag.errorMessage != null)
+    {
+        <script>
+            let message = "@ViewBag.errorMessage";
+                swal("خطا!", message, "error");
+        </script>
+    }
+
+    <script>
+
+        $(document).keypress(
+            function (event) {
+                if (event.which == '13') {
+                    event.preventDefault();
+                }
+            });
+    </script>
+    <script>
+        jalaliDatepicker.startWatch();
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+    @RenderSection("Scripts", false)
+</body>
+</html>

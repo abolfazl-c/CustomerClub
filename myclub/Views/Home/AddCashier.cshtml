@@ -1,0 +1,139 @@
+﻿@model CashierViewModel
+
+@{
+    ViewBag.Title = "ثبت همکار";
+}
+
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 card pull-right">
+    @if (ViewBag.modalmessage != null)
+    {
+        <button type="button" class="btn-hover btn-border-radius btn-secondary pull-right" disabled data-toggle="modal" data-target="#exampleModal">همکار جدید</button>
+    }
+    else
+    {
+<button type="button" class="btn-hover btn-border-radius color-1 pull-right" data-toggle="modal" data-target="#exampleModal">همکار جدید</button>
+    }
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="formModal" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formModal">ثبت همکار</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form method="post">
+                        <label>نام همکار</label>
+                        <div class="form-group">
+                            <div class="form-line">
+                                <input asp-for="Name" class="form-control" />
+                                <span class="text-danger" asp-validation-for="Name"></span>
+                            </div>
+
+
+                            <label>نام خانوادگی</label>
+                            <div class="form-line">
+                                <input asp-for="Family" class="form-control" />
+                                <span class="text-danger" asp-validation-for="Family"></span>
+                            </div>
+                            <label>نام کاربری</label>
+                            <div class="form-line">
+                                <input asp-for="UserName" class="form-control" />
+                                <span class="text-danger" asp-validation-for="UserName"></span>
+                            </div>
+                            <label>کلمه عبور</label>
+                            <div class="form-line">
+                                <input asp-for="Pass" class="form-control" />
+                                <span class="text-danger" asp-validation-for="Pass"></span>
+                            </div>
+
+                            <label>سمت همکار</label>
+                            <div class="form-line">
+                                <input asp-for="Position" class="form-control" />
+                                <span class="text-danger" asp-validation-for="Position"></span>
+                            </div>
+                        </div>
+
+                        <br />
+                        <h4>حق دسترسی</h4>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToCustomer" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به کاربران
+                            </span>
+                        </label>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToCustomerGroup" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به گروه کاربران
+                            </span>
+                        </label>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToReportCustomer" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به گزارشات مشتریان
+                            </span>
+                        </label>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToProduct" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به محصولات
+                            </span>
+                        </label>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToProductGroup" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به گروه محصولات
+                            </span>
+                        </label>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToBuy" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به خرید
+                            </span>
+                        </label>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToReportBuy" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به گزارشات خرید
+                            </span>
+                        </label>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToCashier" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به اپراتور
+                            </span>
+                        </label>
+                        <br />
+                        <label class="checkbox">
+                            <span class="ChkBoxClass">
+                                <input asp-for="ToSMS" class="form-control" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; دسترسی به پیامک و اعلانات
+                            </span>
+                        </label>
+                        <br />
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-info waves-effect">ذخیره</button>
+                            <button type="button" class="btn btn-danger waves-effect" data-dismiss="modal">لغو</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <partial name="_CashierList" model="Model.Cashiers" />
+</div>
+

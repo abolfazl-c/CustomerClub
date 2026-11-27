@@ -1,0 +1,305 @@
+﻿@model CustomerStorageSettingViewModel
+@{
+    ViewData["Title"] = "تنظیمات ذخیره شماره مشتریان";
+    var ShowName = "";
+}
+<style>
+    .label-info {
+        cursor: pointer;
+    }
+</style>
+<br />
+<div class="alert alert-success">
+    شما میتوانید از آدرس <a href="https://panel.narmafzaran.com/n/@User.Identity.Name">https://panel.narmafzaran.com/n/@User.Identity.Name</a> اقدام به جمع آوری اطلاعات مشتریان خود کنید
+</div>
+<br />
+<div class="row d-flex justify-content-around">
+    <div class="col-lg-5 col-md-5 col-sm-5 col-xs-12">
+        <div class="card border">
+            <div class="header bg-amber">
+                <h2>
+                    فیلد های موجود
+                    <small>برای افزودن کلیک کنید</small>
+                </h2>
+            </div>
+            <div class="body p-3" id="AllField">
+                @if (Model.CustomerStorageSettings.SingleOrDefault(s => s.NameKey == "Name") == null)
+                {
+                    <a id="Name" href="#" class="select">
+                        <div class="bg-blue w-100 p-1 mb-2">
+                            <p class="m-2">نام</p>
+                        </div>
+                    </a>
+                }
+                @if (Model.CustomerStorageSettings.SingleOrDefault(s => s.NameKey == "Family") == null)
+                {
+                    <a id="Family" href="#" class="select">
+                        <div class="bg-blue w-100 p-1 mb-2">
+                            <p class="m-2">نام خانوادگی</p>
+                        </div>
+                    </a>
+                }
+                @if (Model.CustomerStorageSettings.SingleOrDefault(s => s.NameKey == "Mobile") == null)
+                {
+                    <a id="Mobile" href="#" class="select">
+                        <div class="bg-blue w-100 p-1 mb-2">
+                            <p class="m-2">شماره موبایل</p>
+                        </div>
+                    </a>
+                }
+                @if (Model.CustomerStorageSettings.SingleOrDefault(s => s.NameKey == "BirthDay") == null)
+                {
+                    <a id="BirthDay" href="#" class="select">
+                        <div class="bg-blue w-100 p-1 mb-2">
+                            <p class="m-2">تاریخ تولد</p>
+                        </div>
+                    </a>
+                }
+                @foreach (var Item in Model.CustomFields)
+                {
+                    @if (Model.CustomerStorageSettings.SingleOrDefault(s => s.CustomFieldFK == Item.Id) == null)
+                    {
+                        <a id="@Item.Id" href="#" class="select">
+                            <div class="bg-blue w-100 p-1 mb-2">
+                                <p class="m-2">@Item.FieldName</p>
+                            </div>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-auto align-self-center">
+        <i class="material-icons" style="font-size:48px;">compare_arrows</i>
+    </div>
+    <div class="col-lg-5 col-md-5 col-sm-5 col-xs-12">
+        <div class="card border">
+            <div class="header bg-green">
+                <h2>
+                    فیلد های نمایشی
+                    <small>برای حذف کلیک کنید</small>
+                </h2>
+            </div>
+            <div class="body p-3" id="ShowField">
+                @foreach (var Item in Model.CustomerStorageSettings)
+                {
+
+
+                    @if (Item.CustomFieldFK != null && Item.tbl_CustomField.IsActive == true)
+                    {
+                        <a id="@Item.tbl_CustomField.Id" href="#" class="select">
+                            <div class="bg-blue w-100 p-1 mb-2">
+                                <p class="m-2">@Item.tbl_CustomField.FieldName</p>
+                            </div>
+                        </a>
+                    }
+                    else
+                    {
+
+
+                        @switch (Item.NameKey)
+                        {
+                            case "Name":
+                                ShowName = "نام";
+                                break;
+                            case "Family":
+                                ShowName = "نام خانوادگی";
+                                break;
+                            case "Mobile":
+                                ShowName = "شماره موبایل";
+                                break;
+                            case "BirthDay":
+                                ShowName = "تاریخ تولد";
+                                break;
+                        }
+                        <a id="@Item.NameKey" href="#" class="select">
+                            <div class="bg-blue w-100 p-1 mb-2">
+                                <p class="m-2">@ShowName</p>
+                            </div>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<form method="post" id="FORM">
+    <div class="row">
+
+        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+            <div class="card border">
+                <div class="header bg-light-blue">
+                    <h2>
+                        تنظیمات ثبت کاربران
+
+                    </h2>
+
+                </div>
+                <div class="body">
+
+
+
+                    <div class="row">
+                        <div class="col-3 mt-1">
+                            <label class="checkbox">
+                                <span class="ChkBoxClass">
+                                    <input type="checkbox" asp-for="tbl_InvitationSetting.NoValidation" class="form-control" />
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ثبت بدون تایید
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="col-9">
+                            <select asp-for="tbl_InvitationSetting.CustomerGroup_Fk" class="form-control">
+                                <option value="0">بدون گروه</option>
+                                @foreach (var Item in Model.CustomerGroups)
+                                {
+                                    <option value="@Item.Id">@Item.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="tbl_InvitationSetting.CustomerGroup_Fk" class="text-danger"></span>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+            <div class="card border">
+                <div class="header bg-lime">
+                    <p class="pull-right ml-1">0</p>
+                    <h2>
+                        متن پیامک در هنگام ثبت
+                        <small>مانند آدرس شبکه های اجتماعی</small>
+                    </h2>
+                </div>
+                <div class="body">
+
+                    <textarea asp-for="tbl_InvitationSetting.SMSText" class="form-control" style="height: 110px;" placeholder="متن پیامک در هنگام ثبت را وارد کنید"></textarea>
+                    <span asp-validation-for="tbl_InvitationSetting.SMSText" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <input type="submit" class="btn btn-success" value="ذخیره" />
+        @foreach (var Item in Model.CustomerStorageSettings)
+        {
+
+
+            @if (Item.CustomFieldFK != null)
+            {
+                <input name="@Item.CustomFieldFK" value="1" type="hidden" />
+            }
+            else
+            {
+                <input name="@Item.NameKey" value="1" type="hidden" />
+
+            }
+        }
+    </div>
+</form>
+
+
+@section Scripts
+{
+    <script>
+        var ShowField = document.getElementById("ShowField");
+        var AllField = document.getElementById("AllField");
+        var item = document.querySelectorAll(".select");
+        for (var i = 0; i < item.length; i++) {
+            item[i].addEventListener("click",
+                function (e) {
+
+                    let element;
+                    if (e.target.tagName == "A") {
+                        element = e.target;
+                    }
+                    else if (e.target.tagName == "DIV") {
+                        element = e.target.parentElement;
+                    }
+                    else {
+                        element = e.target.parentElement.parentElement;
+
+                    }
+                    if (element.parentElement.id == "ShowField") {
+                        AllField.appendChild(element);
+                        RemoveSMSItem(element);
+                        let query = "input[name='" + element.id + "']";
+                        document.querySelector(query).remove();
+
+                    }
+                    else {
+                        ShowField.appendChild(element);
+                        AddSMSItem(element);
+                        let inpt = document.createElement("input");
+                        inpt.setAttribute("type", "hidden");
+                        inpt.setAttribute("name", element.id);
+                        inpt.setAttribute("value", "1");
+                        document.getElementById("FORM").appendChild(inpt);
+
+                    }
+
+                });
+        }
+        var Checkbox = document.getElementById("tbl_InvitationSetting_NoValidation");
+        var select = document.getElementById("tbl_InvitationSetting_CustomerGroup_Fk");
+        document.querySelector(".ChkBoxClass").addEventListener("click", DisableSelect);
+        DisableSelect();
+        function DisableSelect() {
+            if (!Checkbox.checked) {
+                select.setAttribute("disabled", "");
+            }
+            else {
+                select.removeAttribute("disabled");
+            }
+        }
+
+
+
+
+        var textarea = document.querySelector("textarea");
+        Compotation(textarea);
+        textarea.addEventListener("change", function (e) {
+            Compotation(e.target);
+        });
+        textarea.addEventListener("keyup", function (e) {
+            Compotation(e.target);
+        });
+
+        function Compotation(textarea) {
+            textarea.parentElement.parentElement.querySelector("p").innerHTML = Math.ceil(textarea.value.length / 50);
+        }
+
+        var ShowFieldItem = ShowField.querySelectorAll("a");
+        for (let i = 0; i < ShowFieldItem.length; i++) {
+            AddSMSItem(ShowFieldItem[i]);
+        }
+        function AddSMSItem(Item) {
+            let SMSspan = document.createElement("span");
+            SMSspan.innerHTML = Item.children[0].children[0].innerHTML;
+            SMSspan.setAttribute("class", "label label-info mb-2 ml-1");
+            SMSspan.setAttribute("code", "[(" + Item.id + ")]");
+            textarea.parentElement.insertBefore(SMSspan, textarea);
+            SMSspan.addEventListener("click", function (e) {
+                let textarea = e.target.parentElement.querySelector("textarea");
+                let Position = textarea.selectionStart;
+                textarea.value = textarea.value.substring(0, Position) + " " + e.target.getAttribute("code") + " " + textarea.value.substring(Position, textarea.value.length);
+                Compotation(textarea);
+            });
+        }
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+        function replaceAll(str, find, replace) {
+            return str.replace(new RegExp(escapeRegExp(find), 'g'), replace);
+        }
+        function RemoveSMSItem(Item) {
+            let CodeQ = "[code='[(" + Item.id + ")]']";
+            document.querySelector(CodeQ).remove();
+
+            document.querySelector("textarea").value = replaceAll(document.querySelector("textarea").value, "[(" + Item.id + ")]", "")
+        }
+    </script>
+
+}

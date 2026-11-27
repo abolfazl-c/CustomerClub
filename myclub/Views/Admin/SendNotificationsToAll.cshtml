@@ -1,0 +1,47 @@
+﻿@model NotificationsToAdminsViewModel
+
+@{
+    ViewData["Title"] = "ارسال اعلان به همه";
+    Layout = "_AdminLayout";
+}
+<style>
+    .label-info {
+        cursor: pointer;
+    }
+</style>
+<form method="post">
+
+
+
+    
+    
+
+            <b>عنوان</b>
+            <div class="input-group">
+                
+                <div class="form-line">
+
+
+                    <input asp-for="Title" class="form-control" />
+                    <span class="text-danger" asp-validation-for="Title"></span>
+                </div>
+            </div>
+       
+        <label>مطلب</label>
+        <textarea asp-for="HTML" id="content" class="form-control">
+
+            </textarea>
+        <span class="text-danger" asp-validation-for="HTML"></span>
+        <br />
+        <input type="submit" class="btn btn-success" value="ارسال" />
+        <a asp-action="index" asp-controller="admin" class="btn btn-danger">انصراف</a>
+   
+
+</form>
+<script src="~/ckeditor/ckeditor.js"></script>
+<script src="~/ckeditor/translations/fa.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script>
+
+    CKEDITOR.replace('content');
+</script>

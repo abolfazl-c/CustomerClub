@@ -1,0 +1,241 @@
+﻿@model InvoiceViewModel
+@{
+    ViewData["Title"] = "فاکتور خرید";
+
+}
+
+
+
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+
+                    <b>نام مشتری</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">@Model.tbl_Buy.tbl_Customer.Name @Model.tbl_Buy.tbl_Customer.Family</h4>
+
+                    </div>
+                </div>
+                @if (Model.tbl_Buy.CustomerGroupId != null)
+                {
+                    <div class="col-md-3">
+
+                        <b>نام گروه</b>
+                        <div class="input-group">
+
+
+                            <h4 class="mt-4">@Model.tbl_Buy.CustomerGroupName</h4>
+
+                        </div>
+                    </div>
+
+                }
+                else
+                {
+                    <div class="col-md-3 @((Model.tbl_Buy.tbl_Customer.GiftCart)?"d-none":"")">
+
+                        <b>نام گروه</b>
+                        <div class="input-group">
+
+
+                            <h4 class="mt-4">-</h4>
+
+                        </div>
+                    </div>
+
+
+                }
+                <div class="col-md-3">
+
+                    <b>درصد نهایی ذخیره شده</b>
+                    <div class="input-group">
+
+
+                        @if (!Model.tbl_Buy.UseCredit)
+                        {
+                            <h4 class="mt-4">
+
+                                @((((Model.tbl_Buy.Cash - Model.tbl_Buy.ReceivedCash) * 100) / Model.tbl_Buy.Cash).ToString()+"%")
+
+                            </h4>
+                        }
+                        else
+                        {
+                            <h4 class="mt-4">
+
+                                0
+
+                            </h4>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+
+                    <b>مبلغ خرید</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">@Model.tbl_Buy.Cash.ToString("n0")</h4>
+
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+
+                    <b>استفاده از اعتبار در هنگام خرید</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">@((Model.tbl_Buy.UseCredit)? "بله" : "خیر")</h4>
+
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+
+                    <b>مبلغ پرداختی مشتری</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">
+                            @if (!Model.tbl_Buy.UseCredit)
+                            {
+                                @Model.tbl_Buy.Cash.ToString("n0")
+                            }
+                            else
+                            {
+                                @Model.tbl_Buy.ReceivedCash.ToString("n0")
+
+                            }
+                        </h4>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                    <b>مبلغ ذخیره در کارت</b>
+                    <div class="input-group">
+
+
+                        @if (Model.tbl_Buy.UseCredit)
+                        {
+                            <h4 class="mt-4" id="SaveCash">0</h4>
+                        }
+                        else
+                        {
+                            <h4 class="mt-4">@((Model.tbl_Buy.Cash - Model.tbl_Buy.ReceivedCash).ToString("n0"))</h4>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-md-3 @((Model.tbl_Buy.tbl_Customer.GiftCart)?"d-none":"")">
+
+                    <b>پورسانت معرف</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">@Model.tbl_Buy.SubPrice.ToString("n0")</h4>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                    <b>صرف نظر از تخفیف</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">@((Model.tbl_Buy.DisableDiscount)? "بله" : "خیر")</h4>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                    <b>ذخیره تخفیف محصولات در کارت</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">@((Model.tbl_Buy.SaveProductOffToCard)? "بله" : "خیر")</h4>
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                    <b>شماره فاکتور</b>
+                    <div class="input-group">
+
+
+                        <h4 class="mt-4">@Model.tbl_Buy.FactorNumber</h4>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+
+    <button id="BackBtn" class="btn btn-info">بازگشت</button>
+
+    <div class="body table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>نام محصول</th>
+                    <th>قیمت</th>
+                    <th>گروه</th>
+                    <th>تخفیف</th>
+                    <th>قیمت نهایی</th>
+                    <th>تعداد</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var Item in Model.tbl_ProductToBuy)
+                {
+
+                    <tr class="Product">
+                        <td>@Item.ProductName</td>
+                        <td>@Item.ProductPrice.ToString("n0")</td>
+
+                      
+                            <td>@Item.ProductGroupName</td>
+                            <td>@Item.PrcentOff %</td>
+                            <td>
+                                @((Item.ProductPrice - ((Item.ProductPrice * Item.PrcentOff) / 100)).ToString("n0"))
+                            </td>
+
+                        
+                       
+
+                        <td class="col-1">
+                            @Item.Count
+                        </td>
+
+                    </tr>
+
+                }
+            </tbody>
+        </table>
+    </div>
+@section Scripts
+{ 
+    <script>
+        document.getElementById("BackBtn").addEventListener("click", function () {
+            window.history.go(-1);
+            });
+    </script>
+}

@@ -1,0 +1,266 @@
+﻿@model List<tbl_CustomerBuyOnline>
+
+@{
+    ViewBag.Title = "سفارشات آنلاین";
+}
+@using System.Globalization
+@inject PersianCalendar pe
+<h1>سفارشات آنلاین</h1>
+<br />
+<br />
+<div class="row">
+
+    <div class="col-12">
+        <form method="get">
+
+            <h5>
+                جست وجو بر اساس :
+            </h5>
+            <br />
+            <div class="row clearfix">
+                <div class="col-md-4">
+
+
+                    <b>نام مشتری</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="CustomerName" value="@ViewBag.CustomerName" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+
+                    <b>کد کاربری مشتری</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="CustomerCode" value="@ViewBag.CustomerCode" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+
+                    <b>وضعیت خرید</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <select name="Status" class="form-control">
+                                <option value="10">همه</option>
+                                <option value="0">رزرو شده</option>
+                                <option value="1">خریداری شده</option>
+                                <option value="2">لغو خرید توسط اپراتور(بازگشت اعتبار)</option>
+                                <option value="3">لغو رزرو توسط کاربر</option>
+                                <option value="4">لغو خرید توسط کاربر</option>
+                                <option value="5">لغو رزرو توسط اپراتور</option>
+                                <option value="6">لغو خرید توسط اپراتور(بدون بازگشت اعتبار)</option>
+                                <option value="7">تحویل شده</option>
+                                <option value="8">انجام شده</option>
+                                <option value="9">اتمام رزرو</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-6">
+
+
+                    <b>از تاریخ</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="FromDate" value="@ViewBag.FromDate" data-jdp />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+
+
+                    <b>تا تاریخ</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="ToDate" value="@ViewBag.ToDate" data-jdp />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+
+
+                    <b>حداقل مبلغ خرید</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="MinCash" value="@ViewBag.MinCash" min="0" />
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+
+
+                    <b>حداکثر مبلغ خرید</b>
+                    <div class="input-group">
+                        <div class="form-line">
+                            <input class="form-control" name="MaxCash" value="@ViewBag.MaxCash" min="0" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-9 mb-5">
+                    <input type="submit" name="search" value="پیدا کردن" class="btn btn-info">
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>نام مشتری</th>
+                            <th>کد کاربری</th>
+                            <th>تاریخ ثبت</th>
+                            <th>نام محصول</th>
+                            <th>قیمت</th>
+                            <th>وضعیت</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var Item in Model)
+                        {
+                            <tr>
+                                <td>@Item.tbl_Customer.Name @Item.tbl_Customer.Family</td>
+                                <td>@Item.tbl_Customer.Code</td>
+                                <td>@pe.GetHour(Convert.ToDateTime(Item.Time)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Item.Time)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Item.Time)).ToString("00") @pe.GetYear(Convert.ToDateTime(Item.Time))/@pe.GetMonth(Convert.ToDateTime(Item.Time))/@pe.GetDayOfMonth(Convert.ToDateTime(Item.Time))</td>
+                                <td>@Item.tbl_Product.Name</td>
+                                <td>@Item.ProductPrice.ToString("n0")</td>
+                                <td>
+                                    @switch (Item.StatusCode)
+                                    {
+                                        case 2:
+                                            <p>لغو خرید توسط اپراتور(بازگشت اعتبار)</p>
+                                            break;
+                                        case 3:
+                                            <p>لغو رزرو توسط کاربر</p>
+                                            break;
+                                        case 4:
+                                            <p>لغو خرید توسط کاربر</p>
+                                            break;
+                                        case 5:
+                                            <p>لغو رزرو توسط اپراتور</p>
+                                            break;
+                                        case 6:
+                                            <p>لغو خرید توسط اپراتور(بدون بازگشت اعتبار)</p>
+                                            break;
+                                        case 7:
+                                            <p>تحویل شده</p>
+                                            break;
+                                        case 8:
+                                            <p>انجام شده</p>
+                                            break;
+                                        case 9:
+                                            <p>اتمام رزرو</p>
+                                            break;
+                                        case 1:
+                                        case 0:
+                                            <select id="@Item.ID" asp-for="@Item.StatusCode" class="form-control Select-Status">
+                                                @if (Item.Buy)
+                                                {
+                                                    @if (Item.StatusCode == 1)
+                                                    {
+                                                        <option value="1">خریداری شده</option>
+                                                    }
+
+                                                    <option value="2">لغو خرید توسط اپراتور(بازگشت اعتبار)</option>
+                                                    <option value="6">لغو خرید توسط اپراتور(بدون بازگشت اعتبار)</option>
+                                                    <option value="7">تحویل شده</option>
+                                                    <option value="8">انجام شده</option>
+                                                }
+                                                else
+                                                {
+                                                    @if (Item.StatusCode == 0)
+                                                    {
+                                                        <option value="0">رزرو شده</option>
+                                                    }
+                                                    <option value="5">لغو رزرو توسط اپراتور</option>
+                                                    <option value="9">اتمام رزرو</option>
+                                                }
+
+                                            </select>
+                                            break;
+                                    }
+
+
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </form>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary" id="SubmitBtn">ثبت</button>
+        <br />
+        <br />
+    </div>
+</div>
+<script>
+    document.querySelector("select[name='Status']").value = "@ViewBag.Status";
+</script>
+<script>
+    var SelectStatus = document.querySelectorAll(".Select-Status");
+    var SubmitBtn = document.getElementById("SubmitBtn");
+    var dict = {};
+    for (var i = 0; i < SelectStatus.length; i++) {
+        SelectStatus[i].addEventListener("change", function (e) {
+            dict[e.target.id] = e.target.value;
+
+        });
+    }
+    SubmitBtn.addEventListener("click", function () {
+        var ProductId = [];
+        var Values = [];
+        for (var key in dict) {
+            ProductId.push(key);
+            Values.push(parseInt(dict[key]));
+            let Select = document.getElementById(key);
+            let buy = Select.querySelector("option[value='1']");
+            let reserve = Select.querySelector("option[value='0']");
+            if (buy != null) {
+                buy.remove();
+            }
+            if (reserve != null) {
+                reserve.remove();
+            }
+            if (dict[key] != 0 && dict[key] != 1)
+            {
+                var p = document.createElement("p");
+                p.innerHTML = Select.querySelector("option[value='" + Select.value + "']").innerHTML;
+                Select.parentElement.appendChild(p);
+                Select.remove();
+            }
+            
+
+        }
+        dict = {};
+        $.ajax({
+            url: "/Home/ChangeOrderStatus",
+            data: { Id: ProductId, Status: Values },
+            type: "Post",
+            datatype: "Json",
+            success: function () {
+
+                swal("انجام شد", "", "success");
+
+            },
+            error: function () {
+                console.log("error");
+            }
+        })
+    });
+
+</script>

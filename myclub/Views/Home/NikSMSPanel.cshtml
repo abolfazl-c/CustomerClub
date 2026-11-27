@@ -1,0 +1,61 @@
+﻿@model NikSMSViewModel
+@{
+    ViewData["Title"] = "پنل اختصاصی پیامک";
+
+}
+<div class="alert alert-info">
+    مشخصات پنل خریداری شده از شرکت نیک اس ام اس (niksms.com)
+</div>
+<form method="post">
+
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-4">
+
+                    <label asp-for="SMSUsername"></label>
+                    <div class="input-group">
+
+                        <div class="form-line">
+
+
+                            <input asp-for="SMSUsername" class="form-control" />
+                            <span class="text-danger" asp-validation-for="SMSUsername"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+                    <label asp-for="SMSPassword"></label>
+                    <div class="input-group">
+
+                        <div class="form-line">
+
+
+                            <input asp-for="SMSPassword" class="form-control" />
+                            <span class="text-danger" asp-validation-for="SMSPassword"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+
+                    <label asp-for="SMSSenderNumber"></label>
+                    <div class="input-group">
+
+                        <div class="form-line">
+
+
+                            <input asp-for="SMSSenderNumber" class="form-control" />
+                            <span class="text-danger" asp-validation-for="SMSSenderNumber"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-4">
+                    <input type="submit" class="btn btn-success" value="ذخیره" />
+                    <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

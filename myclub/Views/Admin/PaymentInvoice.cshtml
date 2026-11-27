@@ -1,0 +1,123 @@
+﻿@model tbl_AccountRenewal
+@{
+    ViewData["Title"] = "فاکتور خرید";
+    Layout = "_AdminLayout";
+}
+@inject PersianCalendar pe
+
+
+
+<div class="body" style="padding-top:40px">
+    <div class="demo-masked-input">
+        <div class="row clearfix">
+            <div class="col-md-3">
+
+                <b>تعداد پیامک	</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@Model.SMS</h4>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+
+                <b>تعداد ماه</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@Model.Month</h4>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+
+                <b>تعداد مشتریان</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@Model.Customer</h4>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+
+                <b>تعداد صندوقدار</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@Model.Cashier</h4>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+
+                <b>وضعیت پرداخت</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@((Model.IsFinally)?"پرداخت شده":"پرداخت نشده")</h4>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+
+                <b>تاریخ</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@pe.GetHour(Convert.ToDateTime(Model.CreateTime)).ToString("00"):@pe.GetMinute(Convert.ToDateTime(Model.CreateTime)).ToString("00"):@pe.GetSecond(Convert.ToDateTime(Model.CreateTime)).ToString("00") @pe.GetYear(Convert.ToDateTime(Model.CreateTime))/@pe.GetMonth(Convert.ToDateTime(Model.CreateTime))/@pe.GetDayOfMonth(Convert.ToDateTime(Model.CreateTime))</h4>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+
+                <b>کد تخفیف</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@((Model.DiscountCodeID!=null)? Model.tbl_AdminDiscountCode.DiscountCode:"")</h4>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+
+                <b>کد پیگیری</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@((Model.TrackingCode!=null)? Model.TrackingCode.Split("/")[0] : "")</h4>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+
+                <b>مبلغ</b>
+                <div class="input-group">
+
+
+                    <h4 class="mt-4">@Model.Price.ToString("n0")</h4>
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+    </div>
+
+</div>
+
+<button id="BackBtn" class="btn btn-info">بازگشت</button>
+
+@section Scripts
+{
+    <script>
+        document.getElementById("BackBtn").addEventListener("click", function () {
+            window.history.go(-1);
+        });
+    </script>
+}

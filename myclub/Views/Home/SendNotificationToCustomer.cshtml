@@ -1,0 +1,74 @@
+﻿@model SendNotificationToCustomer
+@{
+    ViewData["Title"] = "ارسال اعلان";
+
+}
+<style>
+    .label-info {
+        cursor: pointer;
+    }
+</style>
+<form method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <table class="table table-borderless">
+                <thead>
+                    <tr>
+                        <th>
+                        </th>
+                        <th>نام کاربر</th>
+                        <th>موبایل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var Item in Model.Customers)
+                    {
+                        <tr>
+                            <td class="col-3">
+                                <label class="checkbox">
+                                    <span class="ChkBoxClass">
+                                        <input type="checkbox" value="@Item.CustomerID" name="SelectedCustomers" checked="checked" class="form-control" />
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </span>
+                                </label>
+                            </td>
+                            <td>@Item.Name @Item.Family</td>
+                            <td>@Item.Mobile</td>
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <span class="label label-info mb-3" code="[(Name)]">نام</span>
+            <span class="label label-info mb-3" code="[(Family)]">نام خانوادگی</span>
+            <span class="label label-info mb-3" code="[(Code)]">کد کاربری</span>
+            <span class="label label-info mb-3" code="[(Credit)]">اعتبار مشتری</span>
+
+            <textarea class="form-control" asp-for="SMSText" style="height: 110px;" placeholder="متن اعلان"></textarea>
+            <span asp-validation-for="SMSText" class="text-danger"></span>
+            <br />
+            <input type="submit" class="btn btn-success" value="ارسال" />
+            <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+        </div>
+    </div>
+</form>
+<br />
+<br />
+
+
+<script>
+        var VariableSpan = document.querySelectorAll(".label-info");
+        for (let i = 0; i < VariableSpan.length; i++) {
+            VariableSpan[i].addEventListener("click", function (e) {
+
+                let textarea = e.target.parentElement.querySelector("textarea");
+                let Position = textarea.selectionStart;
+                textarea.value = textarea.value.substring(0, Position) + " " + e.target.getAttribute("code") + " " + textarea.value.substring(Position, textarea.value.length);
+
+
+            });
+        }
+</script>

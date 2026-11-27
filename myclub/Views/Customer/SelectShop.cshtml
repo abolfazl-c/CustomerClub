@@ -1,0 +1,24 @@
+﻿@model SelectShopViewModel
+@{
+    ViewData["Title"] = "انتخاب فروشگاه";
+    Layout = "_CustomerLayout";
+
+}
+<div class="row">
+
+    @foreach (var Item in Model.Shops)
+    {
+        <div class="col-md-3">
+            <a asp-action="SelectShop" asp-controller="Customer" asp-route-Id="@Item.AdminID">
+                <div class="info-box7 l-bg-purple-dark order-info-box7">
+                    <div class="info-box7-block">
+                        <h4 class="m-b-20">
+                            @Item.ShopName
+
+                        </h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>

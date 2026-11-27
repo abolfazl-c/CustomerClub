@@ -1,0 +1,161 @@
+﻿@model CustomFieldViewModel
+
+@{
+    ViewBag.Title = "فیلد های سفارشی";
+}
+<h1>افزودن فیلد های سفارشی</h1>
+<form method="post">
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row d-flex justify-content-center">
+                <div class="col-md-6" id="field-place">
+                    @if (Model.FieldName.Count() > 0)
+                    {
+                        @foreach (var Item in Model.FieldName)
+                        {
+                            <div class="border pr-4 pt-4 pl-2 mt-3">
+                                <div class="row">
+                                    <button type="button" class="btn btn-danger mt-4 col-md-1 btn-delete">✕</button>
+                                    <div class="col-md-11">
+                                        <b>نام فیلد را وارد کنید</b>
+                                        <div class="input-group">
+                                            <span class="input-group-addon">
+
+                                            </span>
+                                            <div class="form-line">
+
+                                                <input class="form-control" value="@Item" name="FieldName" type="text" />
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="border pr-4 pt-4 pl-2 mt-3">
+                            <div class="row">
+                                <button type="button" class="btn btn-danger mt-4 col-md-1 btn-delete">✕</button>
+                                <div class="col-md-11">
+                                    <b>نام فیلد را وارد کنید</b>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+
+                                        </span>
+                                        <div class="form-line">
+
+                                            <input class="form-control" name="FieldName" type="text" />
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+
+
+                    <button type="button" class="btn btn-primary col-12 btn-add mt-5">افزودن فیلد</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+   
+        <div class="body" style="padding-top:40px">
+            <div class="demo-masked-input">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-md-6">
+                        <input type="submit" class="btn btn-success" value="ذخیره" />
+                        <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+                        <br />
+                        <br />
+                        <br />
+                        <br />
+                        <h2>فیلد های موجود</h2>
+                        <br />
+                        <table class="table table-borderless">
+                            <thead>
+                                <tr>
+                                    <th>نام فیلد</th>
+                                    <th></th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.CustomFieldList.Count() > 0)
+                                {
+                                    @foreach (var Item in Model.CustomFieldList)
+                                    {
+                                        <tr>
+                                            <td>@Item.FieldName</td>
+
+                                            <td>
+                                                <a class="btn btn-info" asp-action="EditCustomField" asp-controller="Home" asp-route-Id="@Item.Id">ویرایش</a>
+                                                <a class="btn btn-danger btndelete" id="@Item.Id">حذف</a>
+                                            </td>
+
+                                        </tr>
+                                    }
+                                }
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+   
+</form>
+@section Scripts
+{
+    <script>
+        var AddField = "<div class='border pr-4 pt-4 pl-2 mt-3'> <div class='row'> <button type='button' class='btn btn-danger mt-4 col-md-1 btn-delete'>✕</button> <div class='col-md-11'> <b>نام فیلد را وارد کنید</b> <div class='input-group'> <span class='input-group-addon'> </span> <div class='form-line'> <input class='form-control' type='text' name='FieldName' /> </div> </div> </div> </div> </div>";
+        var AddBtn = document.querySelector(".btn-add");
+        var FieldPlace = document.getElementById("field-place");
+        var inputvalues;
+        AddBtn.addEventListener("click", function () {
+
+            AddBtn.remove();
+            inputvalues = document.querySelectorAll("input[name='FieldName']");
+            FieldPlace.innerHTML += AddField;
+            FieldPlace.appendChild(AddBtn);
+
+            for (let i = 0; i < inputvalues.length; i++) {
+                document.querySelectorAll("input[name = 'FieldName']")[i].value = inputvalues[i].value;
+            }
+            DeleteEvent();
+        });
+        DeleteEvent()
+        function DeleteEvent() {
+            let btndelete = document.querySelectorAll(".btn-delete");
+            for (let i = 0; i < btndelete.length; i++) {
+                btndelete[i].addEventListener("click", function (e) {
+                    e.target.parentElement.parentElement.remove();
+                });
+
+            }
+        }
+    </script>
+    <script>
+
+        var btn = document.querySelectorAll(".btndelete");
+        for (var i = 0; i < btn.length; i++) {
+            btn[i].addEventListener("click", function (e) {
+                if (confirm("آیا میخواهید این فیلد حذف شود؟")) {
+                    window.location.pathname = "Home/DeleteField/" + e.target.id;
+
+                }
+            });
+
+
+        }
+
+    </script>
+}

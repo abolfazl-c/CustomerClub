@@ -1,0 +1,79 @@
+﻿@model AdminSettingViewModel
+@{
+    ViewData["Title"] = "ویرایش اطلاعات";
+}
+<form method="post">
+
+    <div class="body" style="padding-top:40px">
+        <div class="demo-masked-input">
+            <div class="row clearfix">
+                <div class="col-md-3">
+
+                    <b>نام*</b>
+                    <div class="input-group">
+                        <div class="form-line">
+
+
+                            <input asp-for="Name" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Name"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                    <b>نام خانوادگی*</b>
+                    <div class="input-group">
+                        <div class="form-line">
+
+
+                            <input asp-for="Family" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Family"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                    <b>نام کاربری</b>
+                    <div class="input-group">
+                        <div class="form-line">
+
+
+                            <input asp-for="UserName" class="form-control" />
+                            <span class="text-danger" asp-validation-for="UserName"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                    <b>نام فروشگاه</b>
+                    <div class="input-group">
+                        <div class="form-line">
+
+
+                            <input asp-for="ShopName" class="form-control" />
+                            <span class="text-danger" asp-validation-for="ShopName"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <input type="submit" class="btn btn-success" value="ذخیره" />
+                    <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+
+                </div>
+
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+    </div>
+</form>
+<a asp-action="ChangePassword">تغییر کلمه عبور</a>

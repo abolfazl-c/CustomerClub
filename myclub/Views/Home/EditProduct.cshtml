@@ -1,0 +1,289 @@
+﻿@model ProductViewModel
+@{
+    ViewData["Title"] = "افزودن محصول یا خدمات";
+}
+<form method="post" enctype="multipart/form-data">
+    <div class="card">
+        <div class="header">
+            <h2>
+                افزودن محصول یا خدمات
+            </h2>
+        </div>
+        <div class="body">
+            <!-- Nav tabs -->
+            <ul class="nav nav-tabs tab-nav-right" role="tablist">
+                <li role="presentation">
+                    <a href="#ProductInfo" data-toggle="tab" class="show active">اطلاعات محصول</a>
+                </li>
+                <li role="presentation">
+                    <a href="#BuyOnline" data-toggle="tab" class="">افزودن در خرید آنلاین</a>
+                </li>
+
+            </ul>
+            <!-- Tab panes -->
+            <div class="tab-content border">
+                <div role="tabpanel" class="tab-pane fade in active show" id="ProductInfo">
+                    <div class="body" style="padding-top:40px">
+                        <div class="demo-masked-input">
+                            <div class="row clearfix">
+                                <div class="col-md-3">
+                                    <b>نام</b>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+
+                                        </span>
+                                        <div class="form-line">
+
+                                            <input asp-for="Name" class="form-control" />
+                                            <span class="text-danger" asp-validation-for="Name"></span>
+
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <b>گروه محصولات</b>
+                                    <div class="input-group">
+                                        <div class="form-line">
+                                            <select asp-for="ProductGroup" class="form-control">
+                                                <option></option>
+                                                @foreach (var Item in Model.ListProductGroupName)
+                                                {
+                                                    <option>@Item.Name</option>
+                                                }
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+
+
+                                    <b>کد شناسایی محصول</b>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+
+                                        </span>
+                                        <div class="form-line">
+                                            <input asp-for="Code" class="form-control" />
+                                            <span class="text-danger" asp-validation-for="Code"></span>
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-3">
+                                    <b>قیمت محصول</b>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+
+                                        </span>
+                                        <div class="form-line">
+
+                                            <input asp-for="Price" class="form-control" />
+                                            <span class="text-danger" asp-validation-for="Price"></span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <b>درصد تخفیف</b>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+
+                                        </span>
+                                        <div class="form-line">
+
+                                            <input asp-for="PercentOff" class="form-control" />
+                                            <span class="text-danger" asp-validation-for="PercentOff"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <b>پیامک یادآوری</b>
+                                    <div class="input-group">
+                                        <div class="form-line">
+                                            <select asp-for="SMSReminderID" class="form-control">
+                                                <option value="none">هیچ کدام</option>
+                                                <option value="UseGroup">استفاده از پیامک یادآوری گروه</option>
+                                                @foreach (var Item in Model.tbl_SMSReminder)
+                                                {
+                                                    <option value="@Item.ID">@Item.Title</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <span class="text-danger" asp-validation-for="SMSReminderID"></span>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+
+
+
+
+                        </div>
+
+                    </div>
+                </div>
+                <div role="tabpanel" class="tab-pane fade" id="BuyOnline">
+                    <div class="body" style="padding-top:40px">
+                        <div class="demo-masked-input">
+                            <div class="row clearfix">
+                                <div class="col-md-4">
+                                    <div class="mt-4">
+                                        <b>عکس محصول</b>
+                                        <div class="h-auto" id="ImageDiv">
+                                            @if (Model.ImageName != "" && Model.ImageName != null)
+                                            {
+
+                                                <img src="~/Images/ProductImage/@(Model.ImageName).jpg" style="max-height:150px;" />
+
+                                            }
+                                        </div>
+                                        <div class="input-group">
+                                            <span class="input-group-addon">
+
+                                            </span>
+                                            <div class="form-line">
+
+                                                <div class="file-field input-field">
+                                                    <div class="btn mr-2">
+                                                        @if (Model.ImageName != "" && Model.ImageName != null)
+                                                        {
+                                                            <span>تغییر عکس</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>آپلود عکس</span>
+                                                        }
+
+                                                        <input type="file" accept=".jpg" asp-for="Poster">
+                                                    </div>
+                                                    <div class="file-path-wrapper">
+                                                        <input class="file-path validate" type="text">
+                                                        <span class="text-danger" asp-validation-for="Poster" id="PosterSpan"></span>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 pull-right">
+                                    <label class="checkbox">
+                                        <span class="ChkBoxClass">
+                                            <input type="checkbox" asp-for="Reserve" class="form-control" />
+                                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;رزرو آنلاین
+                                        </span>
+                                    </label>
+                                    <div class="mt-2">
+                                        <div>
+                                            <b>تعداد رزرو آنلاین</b>
+                                            <div class="input-group">
+                                                <span class="input-group-addon">
+
+                                                </span>
+                                                <div class="form-line">
+                                                    <input asp-for="ReserveCount" class="form-control" />
+                                                    <span class="text-danger" asp-validation-for="ReserveCount"></span>
+                                                </div>
+
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4 pull-right">
+                                    <label class="checkbox">
+                                        <span class="ChkBoxClass">
+                                            <input type="checkbox" asp-for="BuyOnline" class="form-control" />
+                                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;خرید آنلاین
+                                        </span>
+                                    </label>
+                                    <div class="mt-2">
+                                        <div>
+                                            <b>تعداد رزرو آنلاین</b>
+                                            <div class="input-group">
+                                                <span class="input-group-addon">
+
+                                                </span>
+                                                <div class="form-line">
+                                                    <input asp-for="BuyOnlineCount" class="form-control" />
+                                                    <span class="text-danger" asp-validation-for="BuyOnlineCount"></span>
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+
+
+                                    <b>توضیحات محصول</b>
+
+                                    <div class="form-line">
+                                        <textarea asp-for="Description" class="form-control" style="height:150px;"></textarea>
+
+                                        <span class="text-danger" asp-validation-for="Description"></span>
+                                    </div>
+
+
+
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-12">
+        <input type="submit" class="btn btn-success" value="ذخیره" />
+        <a asp-action="Dashboard" asp-controller="Home" class="btn btn-danger">انصراف</a>
+    </div>
+</form>
+
+
+
+<script>
+    var FileInput = document.querySelector("input[type='file']");
+    FileInput.addEventListener("change", function () {
+        var filesize = parseFloat(((FileInput.files[0].size / 1024) / 1024).toFixed(4));
+        if (filesize > 0.500) {
+            document.getElementById("PosterSpan").innerHTML = 'حجم عکس نباید بیشتر از 500 kb باشد';
+            document.getElementById("ImageDiv").innerHTML = "";
+        } else {
+            document.getElementById("PosterSpan").innerHTML = "";
+            var reder = new FileReader();
+
+            document.getElementById("PosterSpan").innerHTML = "";
+            reder.readAsDataURL(FileInput.files[0]);
+            reder.addEventListener("load", function () {
+                var img = document.createElement("img");
+                img.src = reder.result;
+                img.style = "max-height:150px;";
+                document.getElementById("ImageDiv").innerHTML = "";
+                document.getElementById("ImageDiv").appendChild(img);
+
+            });
+        }
+    });
+</script>

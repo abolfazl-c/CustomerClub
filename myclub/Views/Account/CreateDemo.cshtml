@@ -1,0 +1,50 @@
+﻿@model DemoViewModel
+@{
+    ViewData["Title"] = "ساخت دمو";
+    Layout = "_LoginLayout";
+}
+<div class="wrapper fadeInDown">
+    <div id="formContent">
+        @if (ViewBag.SuccessMessage != null)
+        {
+            <h5 class="text-success">@ViewBag.SuccessMessage</h5>
+            <h5><a class="underlineHover" asp-action="Index">ورود</a></h5>
+
+         }else
+         {
+
+           
+
+            <div class="fadeIn first">
+                <img src="~/Images/LoginLogo.svg" id="icon" alt="User Icon" />
+            </div>
+            <form method="post">
+                <input type="text" class="fadeIn second" asp-for="Name" placeholder="نام">
+                <br />
+                <span class="text-danger" asp-validation-for="Name"></span>
+
+                <input class="fadeIn third" asp-for="Family" placeholder="نام خانوادگی">
+                <br />
+                <span class="text-danger" asp-validation-for="Family"></span>
+                <input class="fadeIn third" asp-for="ShopName" placeholder="نام فروشگاه">
+                <br />
+                <span class="text-danger" asp-validation-for="ShopName"></span>
+                <input class="fadeIn third" asp-for="Mobile" placeholder="شماره موبایل">
+                <br />
+               <span class="text-danger" asp-validation-for="Mobile"></span>
+              <input class="fadeIn third" asp-for="Password" placeholder="کلمه عبور">
+              <br />
+                <span class="text-danger" asp-validation-for="Password"></span>
+              <div class="g-recaptcha" data-sitekey="6LeQW9sfAAAAADtuwdUlP94204TTaDG8Xy9AwaTs">
+    
+              </div>
+              <span class="text-danger">@ViewBag.Recaptcha</span>
+              <input type="submit" class="fadeIn fourth" value="ارسال کد فعال سازی">
+            </form>
+        }
+    </div>
+</div>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://www.google.com/recaptcha/api.js?hl=fa" async defer></script>
+}
